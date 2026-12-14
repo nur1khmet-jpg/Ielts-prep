@@ -1,0 +1,1661 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>:root{color-scheme:light;box-sizing:border-box}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>IELTS Старт</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Unbounded:wght@500;700&display=swap">
+<style>
+/* Layout: exam-paper sections in one column under a sticky nav. Highlighter yellow marks the one thing to look at in each block. */
+:root {
+  --bg: #EEF1F7;
+  --surface: #FFFFFF;
+  --ink: #101B33;
+  --muted: #566079;
+  --line: #D5DBE8;
+  --accent: #2147C9;
+  --accent-ink: #FFFFFF;
+  --hl: #FFE066;
+  --ok: #1B7F52;
+  --ok-bg: #E3F4EB;
+  --bad: #B8322F;
+  --bad-bg: #FBE7E6;
+  --c1: #2147C9;
+  --c2: #14877F;
+  --c3: #C77A0A;
+  --font-display: 'Unbounded', 'Onest', system-ui, sans-serif;
+  --font-body: 'Onest', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0D1324; --surface: #151D33; --ink: #E7EBF6; --muted: #9AA5C0; --line: #2A3556;
+    --accent: #8CA6FF; --accent-ink: #0D1324; --hl: #6F5C12;
+    --ok: #5FD39B; --ok-bg: #14301F; --bad: #FF8A85; --bad-bg: #3A1A1C;
+    --c1: #8CA6FF; --c2: #4FD1C5; --c3: #F2B44E;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0D1324; --surface: #151D33; --ink: #E7EBF6; --muted: #9AA5C0; --line: #2A3556;
+  --accent: #8CA6FF; --accent-ink: #0D1324; --hl: #6F5C12;
+  --ok: #5FD39B; --ok-bg: #14301F; --bad: #FF8A85; --bad-bg: #3A1A1C;
+  --c1: #8CA6FF; --c2: #4FD1C5; --c3: #F2B44E;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg); color: var(--ink);
+  font-family: var(--font-body); font-size: 16px; line-height: 1.55;
+}
+body::before {
+  content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px);
+  z-index: 30; background: var(--surface);
+}
+.wrap {
+  max-width: 1040px; margin-inline: auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+a { color: var(--accent); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+.hl { background: linear-gradient(transparent 58%, var(--hl) 58%); padding: 0 .1em; }
+
+/* header */
+.site { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 40; background: var(--surface); border-bottom: 1px solid var(--line); }
+.bar { display: flex; align-items: center; gap: 1.25rem; padding-block: .7rem; }
+.brand { font-family: var(--font-display); font-weight: 700; font-size: .95rem; color: var(--ink); text-decoration: none; white-space: nowrap; }
+.site nav { display: flex; gap: .25rem; overflow-x: auto; min-width: 0; scrollbar-width: none; }
+.site nav::-webkit-scrollbar { display: none; }
+.site nav a { color: var(--muted); text-decoration: none; font-weight: 500; font-size: .92rem; padding: .35rem .7rem; border-radius: 999px; white-space: nowrap; }
+.site nav a:hover { color: var(--ink); background: var(--bg); }
+
+/* hero */
+.hero { padding-block: 3rem 2.5rem; }
+h1 { font-family: var(--font-display); font-weight: 700; letter-spacing: -.01em; font-size: clamp(1.7rem, 5.2vw, 2.7rem); line-height: 1.2; margin: 0 0 1rem; max-width: 20ch; text-wrap: balance; }
+.lead { color: var(--muted); font-size: 1.08rem; max-width: 60ch; margin: 0 0 1.75rem; }
+.target-label { font-weight: 600; font-size: .92rem; display: block; margin-bottom: .6rem; }
+.chips { display: flex; flex-wrap: wrap; gap: .5rem; }
+.chip { font: inherit; font-weight: 600; font-variant-numeric: tabular-nums; min-width: 3.4rem; padding: .5rem .9rem; border-radius: 8px; cursor: pointer; background: var(--surface); color: var(--ink); border: 1px solid var(--line); }
+.chip:hover { border-color: var(--accent); }
+.chip[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.scale { position: relative; margin: 2rem 0 .5rem; max-width: 640px; height: 2.6rem; }
+.scale .line { position: absolute; left: 0; right: 0; top: 10px; height: 2px; background: var(--line); }
+.scale .tick { position: absolute; top: 5px; width: 1px; height: 12px; background: var(--muted); }
+.scale .tick.half { top: 8px; height: 6px; background: var(--line); }
+.scale .lab { position: absolute; top: 22px; transform: translateX(-50%); font-size: .78rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.scale .mk { position: absolute; top: 1px; width: 16px; height: 20px; transform: translateX(-50%); background: var(--hl); border: 2px solid var(--ink); border-radius: 3px; transition: left .25s ease; }
+.note { color: var(--muted); font-size: .95rem; max-width: 62ch; margin: .75rem 0 0; }
+.cta { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1.5rem; }
+
+/* sections */
+.sec { padding-block: 3rem; border-top: 1px solid var(--line); scroll-margin-top: 4.5rem; }
+h2 { font-family: var(--font-display); font-weight: 500; font-size: clamp(1.25rem, 3.6vw, 1.6rem); margin: 0 0 .6rem; line-height: 1.25; text-wrap: balance; }
+h3 { font-family: var(--font-display); font-weight: 500; font-size: 1.02rem; margin: 0 0 .6rem; line-height: 1.3; }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 1.25rem; min-width: 0; }
+.fine { color: var(--muted); font-size: .84rem; margin: .9rem 0 0; }
+
+/* buttons + tabs */
+.btn { font: inherit; font-weight: 600; cursor: pointer; padding: .6rem 1.1rem; border-radius: 8px; background: var(--surface); color: var(--ink); border: 1px solid var(--line); }
+.btn:hover:not(:disabled) { border-color: var(--accent); }
+.btn:disabled { opacity: .5; cursor: default; }
+.btn.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.btn.quiet { font-weight: 500; color: var(--muted); }
+.btn.danger { color: var(--bad); border-color: var(--bad); }
+.btn[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); }
+.btns { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: .9rem; }
+.grow { flex: 1; min-width: 8rem; }
+.tabs { display: flex; gap: .4rem; flex-wrap: wrap; margin-bottom: 1rem; }
+.tab { font: inherit; font-weight: 600; cursor: pointer; padding: .5rem 1rem; border-radius: 999px; background: var(--surface); color: var(--muted); border: 1px solid var(--line); }
+.tab:hover { color: var(--ink); }
+.tab[aria-selected="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.tabs.sub .tab { font-weight: 500; font-size: .92rem; padding: .35rem .85rem; }
+.tabs.sub .tab[aria-selected="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.tab .cnt { font-variant-numeric: tabular-nums; opacity: .75; font-weight: 500; }
+
+/* test room */
+.room { display: grid; gap: 1rem; }
+.roomhead { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1.2rem; justify-content: space-between; }
+.tmr { font-family: var(--font-display); font-weight: 500; font-size: 1.15rem; font-variant-numeric: tabular-nums; }
+.instr { background: var(--bg); border-radius: 8px; padding: .7rem .9rem; font-size: .93rem; color: var(--muted); margin: 0 0 1rem; }
+.split { display: grid; grid-template-columns: 1fr; gap: 1rem; align-items: start; }
+@media (min-width: 880px) { .split { grid-template-columns: 1.05fr 1fr; } .passage { position: sticky; top: 4.6rem; max-height: calc(100vh - 6rem); overflow-y: auto; } }
+.passage p { margin: 0 0 .9rem; max-width: 66ch; }
+.passage p:last-child { margin-bottom: 0; }
+.passage .pl { font-family: var(--font-display); font-weight: 700; color: var(--accent); margin-right: .4rem; }
+.ptitle { font-family: var(--font-display); font-weight: 500; font-size: 1.1rem; margin: 0 0 .9rem; }
+.audio { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem; }
+.audio .state { color: var(--muted); font-size: .92rem; }
+.audio label { font-size: .9rem; color: var(--muted); display: inline-flex; gap: .4rem; align-items: center; }
+.q { padding-block: .85rem; border-top: 1px solid var(--line); }
+.q:first-of-type { border-top: 0; padding-top: 0; }
+.qline { display: flex; gap: .7rem; align-items: baseline; }
+.qn { flex: none; min-width: 1.9rem; height: 1.9rem; display: inline-grid; place-items: center; border-radius: 6px; background: var(--bg); font-weight: 700; font-size: .85rem; font-variant-numeric: tabular-nums; }
+.qt { font-weight: 500; min-width: 0; overflow-wrap: anywhere; }
+.opts { display: grid; gap: .45rem; margin: .6rem 0 0 2.6rem; }
+.opts.row { grid-template-columns: repeat(auto-fit, minmax(7.5rem, 1fr)); }
+.opt { display: flex; gap: .55rem; align-items: baseline; padding: .55rem .75rem; border-radius: 8px; cursor: pointer; background: var(--bg); border: 1px solid var(--line); font-size: .96rem; }
+.opt:hover { border-color: var(--accent); }
+.opt input { accent-color: var(--accent); margin: 0; }
+.opt.sel { border-color: var(--accent); background: var(--surface); }
+.opt.right { background: var(--ok-bg); border-color: var(--ok); color: var(--ok); font-weight: 600; }
+.opt.wrong { background: var(--bad-bg); border-color: var(--bad); color: var(--bad); }
+.gap { margin: .6rem 0 0 2.6rem; max-width: 20rem; }
+input[type="text"], input[type="number"], select, textarea {
+  font: inherit; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: .55rem .7rem; width: 100%; font-variant-numeric: tabular-nums;
+}
+input.right { background: var(--ok-bg); border-color: var(--ok); color: var(--ok); }
+input.wrong { background: var(--bad-bg); border-color: var(--bad); color: var(--bad); }
+.fb { margin: .55rem 0 0 2.6rem; font-size: .9rem; color: var(--muted); }
+.fb b { color: var(--ink); }
+.result { display: grid; gap: .4rem; }
+.big { font-family: var(--font-display); font-weight: 700; font-size: 2.6rem; line-height: 1; font-variant-numeric: tabular-nums; }
+.pager { display: flex; flex-wrap: wrap; gap: .6rem; justify-content: space-between; align-items: center; }
+details.tr { margin-top: 1rem; }
+details.tr summary { cursor: pointer; font-weight: 600; }
+details.tr p { margin: .6rem 0 0; max-width: 66ch; color: var(--muted); font-size: .95rem; }
+details.tr p b { color: var(--ink); }
+
+.instr.gh { margin-top: 1rem; }
+.result2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 1.5rem; margin-top: 1.25rem; }
+.meter { position: relative; height: 12px; border-radius: 6px; background: var(--line); margin: .2rem 0 .3rem; }
+.mfill { height: 100%; border-radius: 6px; background: var(--accent); }
+.mtarget { position: absolute; top: -5px; width: 3px; height: 22px; background: var(--ink); border-radius: 2px; transform: translateX(-50%); }
+.bar2 { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr) 2.8rem; gap: .7rem; align-items: center; font-size: .9rem; padding-block: .25rem; }
+.bar2 .tr { height: 8px; background: var(--line); border-radius: 4px; overflow: hidden; }
+.bar2 .fl { height: 100%; background: var(--accent); border-radius: 4px; }
+.bar2 b { text-align: right; font-variant-numeric: tabular-nums; }
+.sheet { display: grid; grid-template-columns: repeat(auto-fill, minmax(2.4rem, 1fr)); gap: .35rem; }
+.cell { font: inherit; font-weight: 600; font-size: .85rem; font-variant-numeric: tabular-nums; padding: .4rem 0; border-radius: 6px; cursor: pointer; border: 1px solid var(--line); background: var(--bg); color: var(--muted); }
+.cell.right { background: var(--ok-bg); border-color: var(--ok); color: var(--ok); }
+.cell.wrong { background: var(--bad-bg); border-color: var(--bad); color: var(--bad); }
+.cell:hover { outline: 2px solid var(--accent); outline-offset: 1px; }
+.tab { display: inline-flex; align-items: center; gap: .45rem; }
+.tab svg { width: 1.05rem; height: 1.05rem; flex: none; }
+.herogrid { display: grid; grid-template-columns: 1fr; gap: 2rem; align-items: center; }
+.art { max-width: 380px; width: 100%; justify-self: center; }
+.art svg { width: 100%; height: auto; display: block; }
+.art text { font-family: var(--font-body); }
+@media (min-width: 900px) { .herogrid { grid-template-columns: 1.15fr .85fr; } }
+@media (max-width: 480px) { .bar2 { grid-template-columns: 7rem minmax(0, 1fr) 2.6rem; } }
+
+/* writing + speaking */
+.chartbox { max-width: 560px; margin: .6rem 0 0; }
+.chartbox svg { width: 100%; height: auto; display: block; }
+.chartbox text { fill: var(--muted); font-family: var(--font-body); font-size: 11px; }
+.chartbox .ax { stroke: var(--line); stroke-width: 1; }
+.chartbox .val { fill: var(--ink); font-weight: 600; }
+.legend { display: flex; gap: 1rem; flex-wrap: wrap; font-size: .85rem; color: var(--muted); margin-top: .3rem; }
+.legend i { display: inline-block; width: .8rem; height: .8rem; border-radius: 2px; margin-right: .35rem; vertical-align: -1px; }
+textarea { min-height: 15rem; resize: vertical; line-height: 1.6; }
+.wc { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .4rem 1rem; font-size: .9rem; color: var(--muted); margin-top: .45rem; font-variant-numeric: tabular-nums; }
+.wc .ok { color: var(--ok); font-weight: 600; }
+.wc .low { color: var(--bad); font-weight: 600; }
+.rate { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: .9rem; margin-top: .5rem; }
+.field { display: flex; flex-direction: column; gap: .3rem; min-width: 0; }
+.field label { font-weight: 600; font-size: .9rem; }
+.field .sub { color: var(--muted); font-size: .82rem; font-weight: 400; }
+.cue { border: 2px solid var(--ink); border-radius: 10px; padding: 1.1rem 1.3rem; background: var(--surface); }
+.cue p { margin: 0 0 .5rem; font-weight: 700; }
+.cue ul { margin: .4rem 0 0; padding-left: 1.2rem; }
+.bigq { font-size: 1.3rem; font-weight: 600; margin: .2rem 0 1rem; text-wrap: balance; }
+.phase { font-family: var(--font-display); font-weight: 500; font-size: 1.5rem; font-variant-numeric: tabular-nums; }
+
+/* calculator */
+.calc { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 1rem; align-items: start; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: .9rem; }
+.grid2 .full { grid-column: 1 / -1; }
+.overall { display: flex; align-items: baseline; gap: .9rem; flex-wrap: wrap; margin-bottom: 1rem; }
+.overall .cap { color: var(--muted); font-size: .92rem; }
+.rows { display: grid; gap: .7rem; margin: 0 0 1rem; padding: 0; list-style: none; }
+.rows li { display: grid; grid-template-columns: 5.5rem 1fr 2.4rem; gap: .7rem; align-items: center; font-size: .92rem; }
+.rows .tr { height: 8px; background: var(--line); border-radius: 4px; overflow: hidden; }
+.rows .fl { height: 100%; background: var(--accent); border-radius: 4px; transition: width .25s ease; }
+.rows b { text-align: right; font-variant-numeric: tabular-nums; }
+.verdict { padding: .7rem .9rem; border-radius: 8px; font-size: .93rem; font-weight: 500; }
+.verdict.ok { background: var(--ok-bg); color: var(--ok); }
+.verdict.gap { background: var(--bad-bg); color: var(--bad); }
+
+/* flashcards */
+.deck { max-width: 560px; }
+.card { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: .5rem; width: 100%; min-height: 260px; padding: 1.5rem; cursor: pointer; font: inherit; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 14px; }
+.card:hover { border-color: var(--accent); }
+.card .tag { font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+.card .main { font-family: var(--font-display); font-weight: 500; font-size: clamp(1.5rem, 6vw, 2.2rem); overflow-wrap: anywhere; }
+.card.back .main { font-family: var(--font-body); font-weight: 700; }
+.card .subc { color: var(--muted); font-size: .98rem; max-width: 36ch; }
+.deckbar { display: flex; align-items: center; gap: .9rem; margin: 0 0 .9rem; font-size: .9rem; color: var(--muted); }
+.deckbar .tr { flex: 1; height: 6px; background: var(--line); border-radius: 3px; overflow: hidden; }
+.deckbar .fl { height: 100%; background: var(--ok); width: 0; transition: width .25s ease; }
+
+/* progress */
+.prog { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); align-items: start; }
+.plist { list-style: none; margin: 0; padding: 0; display: grid; gap: .5rem; }
+.plist li { display: grid; grid-template-columns: 5.6rem minmax(0, 1fr) 3rem; gap: .7rem; align-items: center; padding-block: .4rem; border-top: 1px solid var(--line); }
+.plist li:first-child { border-top: 0; }
+.plist .nm { font-weight: 600; font-size: .92rem; }
+.plist .nm small { display: block; font-weight: 400; color: var(--muted); font-size: .78rem; }
+.plist b { text-align: right; font-size: 1.15rem; font-variant-numeric: tabular-nums; }
+.plist svg { width: 100%; height: 38px; display: block; }
+.stat { display: flex; justify-content: space-between; gap: 1rem; padding-block: .45rem; border-top: 1px solid var(--line); font-size: .95rem; }
+.stat:first-child { border-top: 0; }
+.stat span:last-child { font-weight: 700; font-variant-numeric: tabular-nums; text-align: right; }
+.tbl { overflow-x: auto; margin-top: .6rem; }
+table { border-collapse: collapse; width: 100%; font-size: .9rem; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: .45rem .6rem; border-top: 1px solid var(--line); white-space: nowrap; }
+th { color: var(--muted); font-weight: 600; font-size: .8rem; }
+
+footer { border-top: 1px solid var(--line); padding-block: 2rem 3rem; color: var(--muted); font-size: .88rem; }
+footer p { max-width: 70ch; margin: 0 0 .5rem; }
+
+@media (max-width: 480px) {
+  .bar { gap: .6rem; }
+  .grid2 { grid-template-columns: 1fr; }
+  .rows li { grid-template-columns: 4.6rem 1fr 2.2rem; }
+  .opts, .gap, .fb { margin-left: 0; }
+  .plist li { grid-template-columns: 4.6rem minmax(0, 1fr) 2.6rem; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+</style>
+</head>
+<body>
+<header class="site">
+  <div class="wrap bar">
+    <a class="brand" href="#top">IELTS Старт</a>
+    <nav aria-label="Разделы сайта">
+      <a href="#tests">Тесты</a>
+      <a href="#calc">Калькулятор</a>
+      <a href="#words">Слова</a>
+      <a href="#progress">Прогресс</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="top">
+    <div class="wrap herogrid">
+      <div class="herotxt">
+      <h1>Подготовка к <span class="hl">IELTS</span> по четырём частям</h1>
+      <p class="lead">Пробные тесты Listening, Reading, Writing и Speaking в формате Cambridge, калькулятор балла, карточки слов и учёт прогресса. Бесплатно, без регистрации. Результаты хранятся в вашем браузере.</p>
+      <span class="target-label" id="tlabel">Ваша цель: Overall band</span>
+      <div class="chips" id="targets" role="group" aria-labelledby="tlabel"></div>
+      <div class="scale" id="scale" aria-hidden="true"></div>
+      <p class="note" id="targetNote"></p>
+      <div class="cta">
+        <a class="btn primary" href="#tests">Начать тест</a>
+        <a class="btn" href="#words">Учить слова</a>
+      </div>
+      </div>
+      <div class="art" aria-hidden="true">
+        <svg viewBox="0 0 360 300" role="img" aria-label="Иллюстрация: лист ответов IELTS с отмеченными вариантами, волна звука и итоговый балл 7.5">
+          <rect x="22" y="14" width="292" height="264" rx="14" style="fill:var(--surface);stroke:var(--ink)" stroke-width="2"/>
+          <text x="42" y="44" font-size="11" font-weight="700" letter-spacing="2" style="fill:var(--muted)">ANSWER SHEET</text>
+          <rect x="34" y="132" width="268" height="30" rx="4" style="fill:var(--hl)"/>
+          <g font-size="13" font-weight="700" style="fill:var(--ink)">
+            <text x="44" y="82">1</text><text x="44" y="120">2</text><text x="44" y="158">3</text><text x="44" y="196">4</text><text x="44" y="234">5</text>
+          </g>
+          <g stroke-width="2" style="stroke:var(--ink)">
+            <circle cx="100" cy="77" r="11" style="fill:none"/><circle cx="140" cy="77" r="11" style="fill:var(--accent)"/><circle cx="180" cy="77" r="11" style="fill:none"/>
+            <circle cx="100" cy="115" r="11" style="fill:var(--accent)"/><circle cx="140" cy="115" r="11" style="fill:none"/><circle cx="180" cy="115" r="11" style="fill:none"/>
+            <circle cx="100" cy="153" r="11" style="fill:none"/><circle cx="140" cy="153" r="11" style="fill:none"/><circle cx="180" cy="153" r="11" style="fill:var(--accent)"/>
+            <circle cx="100" cy="191" r="11" style="fill:none"/><circle cx="140" cy="191" r="11" style="fill:var(--accent)"/><circle cx="180" cy="191" r="11" style="fill:none"/>
+            <circle cx="100" cy="229" r="11" style="fill:var(--accent)"/><circle cx="140" cy="229" r="11" style="fill:none"/><circle cx="180" cy="229" r="11" style="fill:none"/>
+          </g>
+          <g font-size="10" font-weight="600" text-anchor="middle" style="fill:var(--muted)">
+            <text x="100" y="56">A</text><text x="140" y="56">B</text><text x="180" y="56">C</text>
+          </g>
+          <g style="fill:var(--c2)">
+            <rect x="222" y="190" width="6" height="14" rx="3"/><rect x="233" y="180" width="6" height="34" rx="3"/><rect x="244" y="170" width="6" height="54" rx="3"/><rect x="255" y="184" width="6" height="26" rx="3"/><rect x="266" y="176" width="6" height="42" rx="3"/><rect x="277" y="188" width="6" height="18" rx="3"/>
+          </g>
+          <g transform="translate(212 52)">
+            <rect width="88" height="64" rx="10" style="fill:var(--accent)"/>
+            <text x="44" y="42" font-size="34" font-weight="700" text-anchor="middle" style="fill:var(--accent-ink);font-family:var(--font-display)">7.5</text>
+            <text x="44" y="57" font-size="9" font-weight="700" letter-spacing="2" text-anchor="middle" style="fill:var(--accent-ink)">BAND</text>
+          </g>
+          <g transform="translate(300 214) rotate(38)">
+            <rect x="-9" y="-62" width="18" height="96" rx="2" style="fill:var(--c3);stroke:var(--ink)" stroke-width="2"/>
+            <polygon points="-9,34 9,34 0,52" style="fill:var(--hl);stroke:var(--ink)" stroke-width="2" stroke-linejoin="round"/>
+            <rect x="-9" y="-62" width="18" height="14" rx="2" style="fill:var(--ink)"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="tests">
+    <div class="wrap">
+      <h2>Пробные тесты</h2>
+      <p class="lead">В Listening и Reading по 40 вопросов, как на настоящем экзамене: 4 записи и 3 текста. Тесты написаны для этого сайта по образцу Cambridge IELTS, с теми же типами заданий. Настоящие тесты Cambridge защищены авторским правом, поэтому здесь их нет.</p>
+      <div class="tabs" id="secTabs" role="tablist" aria-label="Часть экзамена"></div>
+      <div id="room"></div>
+    </div>
+  </section>
+
+  <section class="sec" id="calc">
+    <div class="wrap">
+      <h2>Калькулятор балла</h2>
+      <p class="lead">Введите число правильных ответов в Listening и Reading и свои оценки за Writing и Speaking. Сайт переведёт ответы в band и посчитает Overall.</p>
+      <div class="calc">
+        <form class="panel" id="calcForm" onsubmit="return false">
+          <div class="grid2">
+            <div class="field">
+              <label for="lis">Listening <span class="sub">правильных из 40</span></label>
+              <input id="lis" type="number" min="0" max="40" step="1" value="32" inputmode="numeric">
+            </div>
+            <div class="field">
+              <label for="rea">Reading <span class="sub">правильных из 40</span></label>
+              <input id="rea" type="number" min="0" max="40" step="1" value="30" inputmode="numeric">
+            </div>
+            <div class="field full">
+              <label for="mod">Формат Reading</label>
+              <select id="mod">
+                <option value="ac">Academic</option>
+                <option value="gt">General Training</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="wri">Writing <span class="sub">band</span></label>
+              <select id="wri"></select>
+            </div>
+            <div class="field">
+              <label for="spe">Speaking <span class="sub">band</span></label>
+              <select id="spe"></select>
+            </div>
+          </div>
+          <div class="btns"><button class="btn" id="fromProg" type="button">Подставить мои результаты из тестов</button></div>
+          <p class="fine" id="fromMsg">Значения сейчас стоят для примера. Замените их своими.</p>
+        </form>
+        <div class="panel" aria-live="polite">
+          <div class="overall"><span class="big" id="ovr">–</span><span class="cap">Overall band</span></div>
+          <ul class="rows" id="rows"></ul>
+          <div class="verdict" id="verdict"></div>
+          <p class="fine">Пересчёт приблизительный: у каждого варианта теста своя таблица. Точные баллы сообщают организаторы экзамена. Overall округляется до ближайших 0,5.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="words">
+    <div class="wrap">
+      <h2>Карточки академических слов</h2>
+      <p class="lead">Нажмите на карточку, чтобы увидеть перевод и пример. Отмечайте слова, которые знаете. Эти слова часто встречаются в эссе и текстах для чтения.</p>
+      <div class="deck">
+        <div class="deckbar"><span id="wprog"></span><div class="tr"><div class="fl" id="progFill"></div></div></div>
+        <button class="card" id="card" type="button" aria-live="polite"></button>
+        <div class="btns">
+          <button class="btn grow" id="again" type="button">Повторить</button>
+          <button class="btn primary grow" id="know" type="button">Знаю</button>
+        </div>
+        <div class="btns">
+          <button class="btn quiet" id="say" type="button">Послушать слово</button>
+          <button class="btn quiet" id="shuffle" type="button">Перемешать</button>
+          <button class="btn quiet" id="only" type="button" aria-pressed="false">Только невыученные</button>
+          <button class="btn quiet" id="reset" type="button">Сбросить слова</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="progress">
+    <div class="wrap">
+      <h2>Мой прогресс</h2>
+      <p class="lead">Здесь собираются результаты всех тестов. Линия на графике показывает ваш band по порядку попыток, пунктир показывает цель.</p>
+      <div class="prog">
+        <div class="panel">
+          <h3>Band по частям</h3>
+          <ul class="plist" id="plist"></ul>
+          <p class="fine" id="estimate"></p>
+        </div>
+        <div class="panel">
+          <h3>Занятия</h3>
+          <div id="stats"></div>
+        </div>
+      </div>
+      <div class="panel" style="margin-top:1rem">
+        <h3>Последние попытки</h3>
+        <div class="tbl" id="hist"></div>
+        <div class="btns" id="clearBox"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Материалы учебные и написаны для этого сайта. Пересчёт баллов приблизительный, точные критерии публикуют организаторы экзамена: British Council, IDP и Cambridge University Press &amp; Assessment.</p>
+    <p>Сайт не связан с организаторами IELTS.</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+  const $ = (s, r) => (r || document).querySelector(s);
+  const el = (tag, cls, text) => {
+    const n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text != null) n.textContent = text;
+    return n;
+  };
+  const store = {
+    get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+    set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  };
+  const fmt = (b) => b.toFixed(1);
+  const pad = (n) => String(n).padStart(2, '0');
+  const mmss = (s) => pad(Math.floor(s / 60)) + ':' + pad(s % 60);
+
+  /* ---------- band tables: [minimum raw score of 40, band], highest first ---------- */
+  const LIS = [[39,9],[37,8.5],[35,8],[32,7.5],[30,7],[26,6.5],[23,6],[18,5.5],[16,5],[13,4.5],[10,4]];
+  const AC  = [[39,9],[37,8.5],[35,8],[33,7.5],[30,7],[27,6.5],[23,6],[19,5.5],[15,5],[13,4.5],[10,4]];
+  const GT  = [[40,9],[39,8.5],[37,8],[36,7.5],[34,7],[32,6.5],[30,6],[27,5.5],[23,5],[19,4.5],[15,4]];
+  const bandFrom = (t, raw) => { for (let i = 0; i < t.length; i++) if (raw >= t[i][0]) return t[i][1]; return 3.5; };
+  const rawFor = (t, band) => { for (let i = t.length - 1; i >= 0; i--) if (t[i][1] >= band) return t[i][0]; return t[0][0]; };
+  function roundOverall(avg) {
+    const f = Math.floor(avg), d = avg - f;
+    return d < 0.25 ? f : d < 0.75 ? f + 0.5 : f + 1;
+  }
+
+  /* ---------- attempts, activity days ---------- */
+  let attempts = store.get('ielts-attempts', []);
+  if (!Array.isArray(attempts)) attempts = [];
+  let days = store.get('ielts-days', []);
+  if (!Array.isArray(days)) days = [];
+  const dayKey = (d) => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+  function touchDay() {
+    const k = dayKey(new Date());
+    if (days.indexOf(k) < 0) { days.push(k); days = days.slice(-400); store.set('ielts-days', days); }
+  }
+  function streak() {
+    const d = new Date();
+    if (days.indexOf(dayKey(d)) < 0) d.setDate(d.getDate() - 1);
+    let n = 0;
+    while (days.indexOf(dayKey(d)) >= 0) { n++; d.setDate(d.getDate() - 1); }
+    return n;
+  }
+  function addAttempt(a) {
+    a.t = Date.now();
+    attempts.push(a);
+    if (attempts.length > 200) attempts = attempts.slice(-200);
+    store.set('ielts-attempts', attempts);
+    touchDay();
+    renderProgress();
+  }
+  const SECNAME = { listening: 'Listening', reading: 'Reading', writing: 'Writing', speaking: 'Speaking' };
+  const bySec = (s) => attempts.filter((a) => a.sec === s);
+  function latestBand(s) {
+    const list = bySec(s);
+    if (!list.length) return null;
+    if (s === 'writing') {
+      const t1 = list.filter((a) => a.label === 'Task 1').pop();
+      const t2 = list.filter((a) => a.label === 'Task 2').pop();
+      if (t1 && t2) return roundOverall((t1.band + 2 * t2.band) / 3);
+      return (t2 || t1).band;
+    }
+    return list[list.length - 1].band;
+  }
+
+  /* ---------- target band + scale ---------- */
+  const targets = [5, 5.5, 6, 6.5, 7, 7.5, 8];
+  let target = Number(store.get('ielts-target', 6.5));
+  if (targets.indexOf(target) < 0) target = 6.5;
+  const scale = $('#scale');
+  scale.appendChild(el('div', 'line'));
+  for (let b = 4; b <= 9; b += 0.5) {
+    const pos = ((b - 4) / 5 * 100) + '%';
+    const tk = el('span', 'tick' + (b % 1 ? ' half' : ''));
+    tk.style.left = pos;
+    scale.appendChild(tk);
+    if (b % 1 === 0) { const lb = el('span', 'lab', String(b)); lb.style.left = pos; scale.appendChild(lb); }
+  }
+  const marker = el('span', 'mk');
+  scale.appendChild(marker);
+  function renderTarget() {
+    const box = $('#targets');
+    box.innerHTML = '';
+    targets.forEach((t) => {
+      const bt = el('button', 'chip', fmt(t));
+      bt.type = 'button';
+      bt.setAttribute('aria-pressed', String(t === target));
+      bt.addEventListener('click', () => { target = t; store.set('ielts-target', t); renderTarget(); calc(); renderProgress(); });
+      box.appendChild(bt);
+    });
+    marker.style.left = ((target - 4) / 5 * 100) + '%';
+    $('#targetNote').textContent = 'Для Overall ' + fmt(target) + ' нужно примерно ' + rawFor(LIS, target) + ' из 40 в Listening и ' + rawFor(AC, target) + ' из 40 в Academic Reading, плюс ' + fmt(target) + ' в Writing и Speaking.';
+  }
+
+  /* ---------- speech (Listening audio, Speaking questions, word pronunciation) ---------- */
+  const tts = { ok: 'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window, voices: [], token: 0 };
+  function loadVoices() { try { tts.voices = window.speechSynthesis.getVoices() || []; } catch (e) { tts.voices = []; } }
+  if (tts.ok) { loadVoices(); try { window.speechSynthesis.onvoiceschanged = loadVoices; } catch (e) {} }
+  function enVoices() {
+    const v = tts.voices.filter((x) => /^en/i.test(x.lang));
+    const gb = v.filter((x) => /en-GB/i.test(x.lang));
+    return gb.length > 1 ? gb : v;
+  }
+  function stopSpeak() {
+    tts.token++;
+    if (tts.ok) { try { window.speechSynthesis.cancel(); } catch (e) {} }
+  }
+  /* lines: [[speaker, text], ...]; speaker index picks a voice and pitch */
+  function speak(lines, done) {
+    if (!tts.ok) { if (done) done(false); return; }
+    stopSpeak();
+    const my = tts.token;
+    const voices = enVoices();
+    const queue = [];
+    lines.forEach((ln) => {
+      const sp = ln[0] === 'B' ? 1 : 0;
+      const parts = ln[1].match(/[^.!?]+[.!?]*/g) || [ln[1]];
+      parts.forEach((p) => { if (p.trim()) queue.push({ t: p.trim(), sp: sp }); });
+    });
+    let i = 0;
+    const next = () => {
+      if (my !== tts.token) return;
+      if (i >= queue.length) { if (done) done(true); return; }
+      const q = queue[i++];
+      const u = new SpeechSynthesisUtterance(q.t);
+      u.lang = 'en-GB';
+      u.rate = 0.92;
+      if (voices.length) u.voice = voices[q.sp % voices.length];
+      if (q.sp === 1 && voices.length < 2) u.pitch = 0.8;
+      u.onend = next;
+      u.onerror = () => { if (my === tts.token && done) done(false); };
+      try { window.speechSynthesis.speak(u); } catch (e) { if (done) done(false); }
+    };
+    next();
+  }
+
+  /* ================================================================
+     TEST CONTENT (original, Cambridge-style)
+     ================================================================ */
+  const TF = ['TRUE', 'FALSE', 'NOT GIVEN'];
+  const LISTENING = [
+    {
+      title: 'Part 1', topic: 'Бронирование абонемента в спортцентр',
+      instr: 'Complete the form below. Write NO MORE THAN TWO WORDS AND/OR A NUMBER for each answer.',
+      script: [
+        ['A', 'Good morning, Riverside Leisure Centre. How can I help?'],
+        ['B', "Hi, I'd like to join the gym."],
+        ['A', 'Certainly. Can I take your surname?'],
+        ['B', "It's Hargreaves. That's H-A-R-G-R-E-A-V-E-S."],
+        ['A', 'Thank you. And your phone number?'],
+        ['B', 'Oh seven seven double zero, nine four one, six two.'],
+        ['A', 'Lovely. And your postcode?'],
+        ['B', "It's M fourteen, five R T."],
+        ['A', 'Which membership are you interested in? We have monthly and annual.'],
+        ['B', "What's the difference?"],
+        ['A', 'Monthly is thirty-five pounds, but the annual one is three hundred and forty pounds, which works out cheaper.'],
+        ['B', "I'll take the annual one then."],
+        ['A', 'Great. Which class are you most interested in?'],
+        ['B', 'Yoga, I think.'],
+        ['A', "That's on Wednesday evenings at half past six. Do you have any medical conditions we should know about?"],
+        ['B', 'Just a bad knee, so no running machines, please.'],
+        ['A', "Noted. Would you like a locker? It's two pounds extra each month."],
+        ['B', "Yes, that's fine."],
+        ['A', 'And we need a start date.'],
+        ['B', 'Could I start on the fourteenth of January?'],
+        ['A', 'Of course. Would you like to pay by card or by direct debit?'],
+        ['B', 'Direct debit, please.'],
+        ['A', 'Finally, how did you hear about us?'],
+        ['B', 'A friend told me. Actually, no, I saw a poster at the library.']
+      ],
+      qs: [
+        { type: 'gap', q: 'Surname: ______', a: ['Hargreaves'] },
+        { type: 'gap', q: 'Phone number: ______', a: ['0770094162'] },
+        { type: 'gap', q: 'Postcode: ______', a: ['M145RT'] },
+        { type: 'gap', q: 'Annual membership cost: £ ______', a: ['340'] },
+        { type: 'gap', q: 'Class chosen: ______', a: ['yoga'] },
+        { type: 'gap', q: 'Medical condition: a bad ______', a: ['knee'] },
+        { type: 'gap', q: 'Locker fee: £ ______ per month', a: ['2', 'two'] },
+        { type: 'gap', q: 'Start date: ______ January', a: ['14', '14th', 'fourteenth'] },
+        { type: 'gap', q: 'Payment method: ______', a: ['direct debit'] },
+        { type: 'gap', q: 'Heard about the centre from: a ______ at the library', a: ['poster'] }
+      ]
+    },
+    {
+      title: 'Part 2', topic: 'Экскурсия по морскому музею',
+      instr: 'Choose the correct letter, A, B or C.',
+      script: [
+        ['A', 'Welcome to the Harbour Maritime Museum. Before you start, a few practical points.'],
+        ['A', 'The museum has three floors. The ground floor is the most popular, with the model ships, but most visitors find the second floor more rewarding, because that is where the navigation instruments are displayed.'],
+        ['A', 'The café used to be on the first floor, but it has moved to the ground floor, beside the entrance, since last spring.'],
+        ['A', 'Guided tours run every hour, and they last forty-five minutes.'],
+        ['A', 'If you would prefer to explore alone, audio guides are available in eight languages, and they are free for children under twelve.'],
+        ['A', 'Large bags must be left in the cloakroom, which costs two pounds.'],
+        ['A', 'Visitors who use a wheelchair should enter by the east door, where there is a lift and no steps.'],
+        ['A', 'Our temporary exhibition on the Vikings is very popular, but please note that it ends in March.'],
+        ['A', 'Photography is allowed everywhere except in the Arctic Gallery, where the lighting is very sensitive.'],
+        ['A', 'And finally, the museum closes at five thirty on weekdays, but on Saturdays we stay open until seven o\'clock for the evening programme.']
+      ],
+      qs: [
+        { type: 'mcq', q: 'Where are the navigation instruments displayed?', o: ['Ground floor', 'First floor', 'Second floor'], a: 2 },
+        { type: 'mcq', q: 'The café is now', o: ['on the first floor', 'on the ground floor next to the entrance', 'on the second floor'], a: 1 },
+        { type: 'mcq', q: 'How long does a guided tour last?', o: ['30 minutes', '45 minutes', '60 minutes'], a: 1 },
+        { type: 'mcq', q: 'Audio guides are free for', o: ['all visitors', 'children under twelve', 'museum members'], a: 1 },
+        { type: 'mcq', q: 'In how many languages are audio guides available?', o: ['six', 'eight', 'ten'], a: 1 },
+        { type: 'mcq', q: 'How much does it cost to leave a large bag in the cloakroom?', o: ['It is free', '£2', '£5'], a: 1 },
+        { type: 'mcq', q: 'Wheelchair users should enter by the', o: ['north door', 'east door', 'west door'], a: 1 },
+        { type: 'mcq', q: 'The Viking exhibition ends in', o: ['February', 'March', 'April'], a: 1 },
+        { type: 'mcq', q: 'Visitors may NOT take photographs in', o: ['the Arctic Gallery', 'the model ship hall', 'the café'], a: 0 },
+        { type: 'mcq', q: 'On Saturdays the museum closes at', o: ['5.30 pm', '6.30 pm', '7.00 pm'], a: 2 }
+      ]
+    },
+    {
+      title: 'Part 3', topic: 'Два студента обсуждают проект',
+      instr: 'Choose the correct letter, A, B or C.',
+      script: [
+        ['A', 'Maya, have you decided on the topic for our environmental science project?'],
+        ['B', "I'm thinking about urban beekeeping."],
+        ['A', "Isn't that a bit risky? I read that city bees compete with wild pollinators."],
+        ['B', "That's true, but my tutor said the real problem is the lack of flowering plants in cities, not the bees themselves."],
+        ['A', 'Fair enough. How would we collect data?'],
+        ['B', "I thought we could survey rooftop gardens. We'd need permission from about twenty building owners."],
+        ['A', 'That sounds slow. What about using the university campus?'],
+        ['B', 'Good idea. There are six hives behind the sports hall already.'],
+        ['A', 'We should watch four types of flower: lavender, clover, sunflower and thyme.'],
+        ['B', 'Good. We will need a place to record everything.'],
+        ['A', 'I can set up a shared spreadsheet for the data.'],
+        ['B', 'Then the method is simple. We count the bees visiting the flowers for ten minutes each morning.'],
+        ['A', 'And if it rains?'],
+        ['B', 'We skip that day, because the bees stay inside.'],
+        ['A', 'What about the final report?'],
+        ['B', 'Doctor Patel wants a draft by the end of November, and the presentation will be in December.'],
+        ['A', 'The project is worth thirty percent of the final grade, so we should take it seriously.'],
+        ['B', "Then we'd better begin observations next week. I'll book the equipment from the lab."]
+      ],
+      qs: [
+        { type: 'mcq', q: "Tom's main worry about urban beekeeping is that", o: ['city bees may harm wild pollinators', 'bees are dangerous to people', 'hives are too expensive'], a: 0 },
+        { type: 'mcq', q: 'According to the tutor, the main problem is', o: ['too many bees', 'a lack of flowering plants', 'air pollution'], a: 1 },
+        { type: 'mcq', q: 'They decide to collect data from', o: ['rooftop gardens', 'hives on the campus', 'public parks'], a: 1 },
+        { type: 'mcq', q: 'How many types of flower will they observe?', o: ['three', 'four', 'six'], a: 1 },
+        { type: 'mcq', q: 'Tom offers to', o: ['set up a shared spreadsheet', 'buy equipment', 'ask Doctor Patel for advice'], a: 0 },
+        { type: 'mcq', q: 'Their method will be to', o: ['photograph the hives', 'count bees for ten minutes each morning', 'interview beekeepers'], a: 1 },
+        { type: 'mcq', q: 'If it rains, they will', o: ['count the bees indoors', 'skip that day', 'repeat the count the next week'], a: 1 },
+        { type: 'mcq', q: 'The draft report is due', o: ['at the end of November', 'at the start of December', 'next week'], a: 0 },
+        { type: 'mcq', q: 'The project counts for what part of the final grade?', o: ['twenty percent', 'thirty percent', 'forty percent'], a: 1 },
+        { type: 'mcq', q: 'Maya will', o: ['book equipment from the lab', 'contact building owners', 'write the draft'], a: 0 }
+      ]
+    },
+    {
+      title: 'Part 4', topic: 'Лекция о сне и памяти',
+      instr: 'Complete the sentences. Write ONE WORD AND/OR A NUMBER for each answer.',
+      script: [
+        ['A', 'Today I would like to talk about the relationship between sleep and memory.'],
+        ['A', 'Scientists have long known that sleep is essential, but only recently have they understood why. During the deepest stage of sleep, the brain replays the events of the day, a process that takes place in a region called the hippocampus. This strengthens new memories.'],
+        ['A', 'A well-known experiment in 2009 involved students learning a list of words. One group slept for eight hours, while the other stayed awake. When tested the next day, the group who had slept remembered forty percent more words.'],
+        ['A', 'Interestingly, a short nap of just ninety minutes can have a similar effect.'],
+        ['A', 'However, caffeine taken within six hours of bedtime reduces the amount of deep sleep. Another enemy of good sleep is the blue light from screens, which delays the production of a hormone called melatonin.'],
+        ['A', 'So how much sleep do we need? Adults need between seven and nine hours, and a bedroom temperature of about eighteen degrees helps most people to sleep well.'],
+        ['A', 'Finally, the evidence suggests that revising a topic shortly before bed is more effective than revising it early in the morning.']
+      ],
+      qs: [
+        { type: 'gap', q: 'During deep sleep the brain ______ the events of the day.', a: ['replays'] },
+        { type: 'gap', q: 'This takes place in a region of the brain called the ______ .', a: ['hippocampus'] },
+        { type: 'gap', q: 'The experiment took place in ______ .', a: ['2009'] },
+        { type: 'gap', q: 'Students who slept remembered ______ % more words.', a: ['40', 'forty'] },
+        { type: 'gap', q: 'A nap of ______ minutes can have a similar effect.', a: ['90', 'ninety'] },
+        { type: 'gap', q: 'Caffeine within ______ hours of bedtime reduces deep sleep.', a: ['6', 'six'] },
+        { type: 'gap', q: 'Blue light from screens delays the hormone ______ .', a: ['melatonin'] },
+        { type: 'gap', q: 'Adults need between seven and ______ hours of sleep.', a: ['9', 'nine'] },
+        { type: 'gap', q: 'A bedroom temperature of about ______ degrees helps sleep.', a: ['18', 'eighteen'] },
+        { type: 'gap', q: 'Revising shortly before ______ is more effective than in the morning.', a: ['bed', 'bedtime'] }
+      ]
+    }
+  ];
+
+  const READING = [
+    {
+      title: 'Passage 1', topic: 'Вертикальные фермы',
+      instr: 'Questions 1–9. Do the following statements agree with the information in the passage? Write TRUE, FALSE or NOT GIVEN.',
+      heading: 'Farming in the sky',
+      paras: [
+        ['A', 'Vertical farming is the practice of growing crops in stacked layers inside buildings, often using artificial light instead of sunshine. The idea was made popular in 1999 by Dickson Despommier, a professor at Columbia University, who argued that a single thirty-storey building could feed fifty thousand people.'],
+        ['B', 'Supporters point to several advantages. Because the plants grow in controlled conditions, they need up to 95 per cent less water than traditional crops, and pesticides are rarely required. Farms can also be built in or near cities, which shortens the distance food must travel to reach shoppers.'],
+        ['C', 'Critics, however, stress the high cost of electricity. Lighting accounts for more than half of the running costs of most indoor farms, and several well-known companies closed after failing to make a profit. So far, vertical farms have been successful mainly with leafy greens and herbs; staple crops such as wheat and rice remain too expensive to grow indoors.'],
+        ['D', 'Researchers in Japan and the Netherlands are now testing LED lamps that use specific colours of light, which they believe could cut energy use by a third. Whether this will be enough to make vertical farming competitive with outdoor agriculture is still unclear.'],
+        ['E', 'Energy remains the central challenge. A typical indoor farm uses far more electricity per kilogram of lettuce than a field farm. Some operators are therefore moving to renewable sources such as wind and solar power.'],
+        ['F', 'Supporters also stress resilience. During the pandemic, when imports of fresh produce were disrupted, vertical farms continued to supply local supermarkets. Governments in several countries, particularly those with little farmland, have since offered subsidies. In Singapore, the authorities have set a target of producing thirty per cent of the nation\'s food locally by 2030.']
+      ],
+      qs: [
+        { type: 'tf', q: 'Dickson Despommier helped to make vertical farming widely known.', a: 'TRUE', e: 'Абзац A: the idea was made popular in 1999 by Despommier.' },
+        { type: 'tf', q: 'Vertical farms need more pesticides than traditional farms.', a: 'FALSE', e: 'Абзац B: pesticides are rarely required.' },
+        { type: 'tf', q: 'Vertical farms are usually built far from cities.', a: 'FALSE', e: 'Абзац B: farms can be built in or near cities.' },
+        { type: 'tf', q: 'Electricity for lighting makes up most of the running costs of many indoor farms.', a: 'TRUE', e: 'Абзац C: lighting accounts for more than half of the running costs.' },
+        { type: 'tf', q: 'Dutch vertical farms grow more herbs than Japanese ones.', a: 'NOT GIVEN', e: 'Сравнения между странами в тексте нет.' },
+        { type: 'tf', q: 'New LED lamps will certainly make vertical farming cheaper than outdoor farming.', a: 'FALSE', e: 'Абзац D: it is still unclear, то есть уверенности нет.' },
+        { type: 'tf', q: 'Indoor farms use more electricity than field farms to produce the same amount of lettuce.', a: 'TRUE', e: 'Абзац E: far more electricity per kilogram of lettuce.' },
+        { type: 'tf', q: 'All vertical farms now depend entirely on renewable energy.', a: 'FALSE', e: 'Абзац E: only some operators are moving to renewable sources.' },
+        { type: 'tf', q: 'Vertical farms kept supplying local supermarkets when imports were disrupted.', a: 'TRUE', e: 'Абзац F.' },
+        { type: 'gap', h: 'Questions 10–13. Complete the sentences. Write ONE WORD OR A NUMBER from the passage for each answer.', q: 'Despommier was a professor at ______ University.', a: ['Columbia'], e: 'Абзац A.' },
+        { type: 'gap', q: 'Indoor crops need up to 95 per cent less ______ than traditional crops.', a: ['water'], e: 'Абзац B.' },
+        { type: 'gap', q: 'Governments with little ______ have offered subsidies to vertical farms.', a: ['farmland'], e: 'Абзац F.' },
+        { type: 'gap', q: 'Singapore aims to produce ______ per cent of its food locally by 2030.', a: ['thirty', '30'], e: 'Абзац F.' }
+      ]
+    },
+    {
+      title: 'Passage 2', topic: 'Спад рукописного письма',
+      instr: 'Questions 14–19. Choose the correct letter, A, B or C.',
+      heading: 'The decline of handwriting',
+      paras: [
+        ['A', "In 2015, a survey of British secondary school teachers found that nearly half believed their pupils' handwriting had become harder to read over the previous decade. Many blamed keyboards and touchscreens, which now dominate both classrooms and homes."],
+        ['B', 'Yet researchers argue that the problem is more serious than untidy letters. In one study at Princeton University and UCLA, students who took lecture notes by hand performed better on conceptual questions than those who typed. The reason, the authors suggest, is that typists tend to copy the lecturer\'s words almost word for word, whereas handwriters, who cannot write as quickly, are forced to summarise ideas in their own words.'],
+        ['C', 'Not everyone is convinced. Some education specialists note that later studies failed to reproduce the result, and that for pupils with dyslexia or poor motor control, keyboards can be a great help. They add that employers now expect graduates to type quickly and accurately.'],
+        ['D', 'A compromise is emerging in several countries. In Finland, cursive writing is no longer compulsory, yet schools still teach print handwriting in the early years, and typing lessons begin at around the age of nine. The aim, officials say, is not to choose one skill over the other but to ensure that children can use both.'],
+        ['E', 'Brain-imaging research adds another dimension. When young children practise writing letters by hand, scans show greater activity in the regions linked to reading than when they type the same letters. Some neuroscientists believe this explains why children who learn to write by hand often recognise letters faster. However, the groups studied so far are small, and the long-term effects are unknown.'],
+        ['F', 'Meanwhile, teachers report practical concerns. Examinations in most countries are still handwritten, and students who rarely write by hand tire quickly, which can reduce the quality of their answers. Some schools have therefore reintroduced short daily handwriting sessions.']
+      ],
+      qs: [
+        { type: 'mcq', q: 'The 2015 survey found that', o: ['almost half of the teachers thought handwriting had become less readable', 'half of the pupils could not write by hand', 'most teachers preferred keyboards'], a: 0, e: 'Абзац A: nearly half believed handwriting had become harder to read.' },
+        { type: 'mcq', q: 'The Princeton and UCLA study found that handwritten notes', o: ['were neater', 'led to better answers on conceptual questions', 'took less time to produce'], a: 1, e: 'Абзац B: handwriters performed better on conceptual questions.' },
+        { type: 'mcq', q: 'According to the authors, typists do worse because they', o: ['write too slowly', 'copy the lecture almost word for word', 'often lose their notes'], a: 1, e: 'Абзац B: typists copy the lecturer\'s words almost word for word.' },
+        { type: 'mcq', q: 'Critics of the study point out that', o: ['later studies did not repeat the result', 'the students were too young', 'typing is faster for everyone'], a: 0, e: 'Абзац C: later studies failed to reproduce the result.' },
+        { type: 'mcq', q: 'Keyboards can be especially useful for pupils who', o: ['write very quickly', 'have dyslexia or poor motor control', 'dislike cursive writing'], a: 1, e: 'Абзац C: for pupils with dyslexia or poor motor control.' },
+        { type: 'mcq', q: 'In Finland', o: ['cursive writing is still compulsory', 'typing lessons begin at about nine years old', 'handwriting is no longer taught'], a: 1, e: 'Абзац D: typing lessons begin at around the age of nine.' },
+        { type: 'tf', h: 'Questions 20–26. Do the following statements agree with the information in the passage? Write TRUE, FALSE or NOT GIVEN.', q: 'Children who write letters by hand show more activity in reading-related brain regions than children who type them.', a: 'TRUE', e: 'Абзац E: scans show greater activity in the regions linked to reading.' },
+        { type: 'tf', q: 'All neuroscientists agree that handwriting helps children recognise letters faster.', a: 'FALSE', e: 'Абзац E: only some neuroscientists believe this.' },
+        { type: 'tf', q: 'The brain-imaging studies involved large numbers of children.', a: 'FALSE', e: 'Абзац E: the groups studied so far are small.' },
+        { type: 'tf', q: 'The long-term effects of handwriting on reading are well understood.', a: 'FALSE', e: 'Абзац E: the long-term effects are unknown.' },
+        { type: 'tf', q: 'Most examinations are still written by hand.', a: 'TRUE', e: 'Абзац F: examinations in most countries are still handwritten.' },
+        { type: 'tf', q: 'Students who rarely write by hand can tire quickly in exams.', a: 'TRUE', e: 'Абзац F.' },
+        { type: 'tf', q: 'Some schools have banned laptops in lessons.', a: 'NOT GIVEN', e: 'О запрете ноутбуков в тексте не говорится.' }
+      ]
+    },
+    {
+      title: 'Passage 3', topic: 'Коралловые рифы и жара',
+      instr: 'Questions 27–32. Complete the notes. Write ONE WORD ONLY from the passage for each answer.',
+      heading: 'Coral under pressure',
+      paras: [
+        ['A', "Coral reefs cover less than one per cent of the ocean floor, yet they support roughly a quarter of all marine species. Corals are tiny animals that live in partnership with algae. The algae live inside the coral's tissue and provide it with food through photosynthesis, while the coral offers the algae shelter."],
+        ['B', 'This relationship is delicate. When the water temperature rises by as little as one degree Celsius above normal for several weeks, the coral expels its algae, turns white and, if conditions do not improve, eventually dies. This process is known as bleaching.'],
+        ['C', 'The Great Barrier Reef suffered severe bleaching in 2016, 2017 and 2020. Scientists in Australia are now trialling a technique called coral gardening, in which fragments of healthy coral are grown in underwater nurseries and then attached to damaged sections of reef. Another team has tried breeding heat-resistant varieties, though it will take decades before these can be used on a large scale. Most experts agree, however, that such measures can only slow the damage unless global emissions fall.'],
+        ['D', 'Local communities can also make a difference. In several Pacific islands, villagers have agreed to close parts of their reef to fishing for a period of time, which allows fish populations to recover. Tourism is another factor. Divers bring income, but careless behaviour such as touching coral or anchoring boats on reefs causes damage. Some resorts now charge a small environmental fee, which pays for rangers and mooring buoys.']
+      ],
+      qs: [
+        { type: 'gap', q: 'Reefs support about one ______ of marine species.', a: ['quarter'], e: 'Абзац A: roughly a quarter of all marine species.' },
+        { type: 'gap', q: 'Algae give coral food through ______ .', a: ['photosynthesis'], e: 'Абзац A.' },
+        { type: 'gap', q: 'A rise of one degree lasting several ______ makes coral expel its algae.', a: ['weeks'], e: 'Абзац B.' },
+        { type: 'gap', q: 'The loss of colour is called ______ .', a: ['bleaching'], e: 'Абзац B.' },
+        { type: 'gap', q: 'In coral gardening, healthy fragments are grown in underwater ______ .', a: ['nurseries'], e: 'Абзац C.' },
+        { type: 'gap', q: 'Damage will only slow unless global ______ fall.', a: ['emissions'], e: 'Абзац C.' },
+        { type: 'mcq', h: 'Questions 33–36. Choose the correct letter, A, B or C.', q: 'Coral reefs cover', o: ['less than one per cent of the ocean floor', 'about a quarter of the ocean floor', 'about ten per cent of the ocean floor'], a: 0, e: 'Абзац A: less than one per cent.' },
+        { type: 'mcq', q: 'If warm conditions do not improve, bleached coral', o: ['regains its colour', 'eventually dies', 'grows faster'], a: 1, e: 'Абзац B: eventually dies.' },
+        { type: 'mcq', q: 'What is the problem with heat-resistant coral?', o: ['It is illegal to breed', 'It is too expensive to buy', 'It will take decades before large-scale use'], a: 2, e: 'Абзац C: it will take decades.' },
+        { type: 'mcq', q: 'Most experts believe that restoration measures', o: ['will solve the problem soon', 'can only slow the damage unless emissions fall', 'are no longer necessary'], a: 1, e: 'Абзац C.' },
+        { type: 'tf', h: 'Questions 37–40. Do the following statements agree with the information in the passage? Write TRUE, FALSE or NOT GIVEN.', q: 'Villagers on some Pacific islands have closed parts of reefs to fishing.', a: 'TRUE', e: 'Абзац D.' },
+        { type: 'tf', q: 'Closing reefs to fishing has no effect on fish numbers.', a: 'FALSE', e: 'Абзац D: it allows fish populations to recover.' },
+        { type: 'tf', q: 'Divers bring money to reef areas but can also damage the coral.', a: 'TRUE', e: 'Абзац D.' },
+        { type: 'tf', q: 'Environmental fees have reduced the number of divers.', a: 'NOT GIVEN', e: 'Об изменении числа дайверов в тексте нет информации.' }
+      ]
+    }
+  ];
+
+  /* ---------- number the questions ---------- */
+  [LISTENING, READING].forEach((parts) => {
+    let n = 0;
+    parts.forEach((p) => p.qs.forEach((q) => { q.n = ++n; }));
+  });
+
+  /* ================================================================
+     TEST ENGINE (Listening + Reading)
+     ================================================================ */
+  const norm = (s) => String(s).toLowerCase().trim().replace(/[.,;:!?]+$/, '').replace(/[\s-]+/g, '');
+  const isRight = (q, v) => {
+    if (v == null || v === '') return false;
+    if (q.type === 'gap') { const n = norm(v); return q.a.some((x) => norm(x) === n); }
+    return v === q.a;
+  };
+  const answerText = (q) => q.type === 'gap' ? q.a[0] : q.type === 'tf' ? q.a : String.fromCharCode(65 + q.a) + '. ' + q.o[q.a];
+
+  const ST = {};
+  let tick = null;
+  function ensureTick() {
+    if (tick) return;
+    tick = setInterval(() => {
+      document.querySelectorAll('[data-tmr]').forEach((n) => {
+        const s = ST[n.getAttribute('data-tmr')];
+        if (s && s.start && !s.done) n.textContent = mmss(Math.floor((Date.now() - s.start) / 1000));
+      });
+    }, 1000);
+  }
+
+  function buildEngine(sec, parts, host) {
+    const S = ST[sec] || (ST[sec] = { part: 0, ans: {}, done: false, start: 0, played: {}, playing: false, once: false });
+    const total = parts.reduce((n, p) => n + p.qs.length, 0);
+    const answered = (p) => p.qs.filter((q) => S.ans[q.n] != null && S.ans[q.n] !== '').length;
+
+    function updateCounts() {
+      host.querySelectorAll('[data-cnt]').forEach((n) => {
+        const p = parts[Number(n.getAttribute('data-cnt'))];
+        n.textContent = answered(p) + '/' + p.qs.length;
+      });
+    }
+    function begin() { if (!S.start) { S.start = Date.now(); ensureTick(); } }
+
+    function renderQ(q) {
+      const row = el('div', 'q');
+      const line = el('div', 'qline');
+      line.appendChild(el('span', 'qn', String(q.n)));
+      line.appendChild(el('span', 'qt', q.q));
+      row.appendChild(line);
+      const val = S.ans[q.n];
+      const ok = S.done && isRight(q, val);
+      if (q.type === 'gap') {
+        const inp = el('input');
+        inp.type = 'text'; inp.id = sec + '-q' + q.n; inp.autocomplete = 'off'; inp.autocapitalize = 'off'; inp.spellcheck = false;
+        inp.setAttribute('aria-label', 'Ответ на вопрос ' + q.n);
+        inp.value = val || '';
+        const wrap = el('div', 'gap');
+        wrap.appendChild(inp);
+        row.appendChild(wrap);
+        if (S.done) { inp.disabled = true; inp.className = ok ? 'right' : 'wrong'; }
+        else inp.addEventListener('input', () => { begin(); S.ans[q.n] = inp.value; updateCounts(); });
+      } else {
+        const choices = q.type === 'tf' ? TF : q.o;
+        const grp = el('div', 'opts' + (q.type === 'tf' ? ' row' : ''));
+        grp.setAttribute('role', 'radiogroup');
+        grp.setAttribute('aria-label', 'Вопрос ' + q.n);
+        choices.forEach((c, i) => {
+          const v = q.type === 'tf' ? c : i;
+          const lab = el('label', 'opt');
+          const r = el('input');
+          r.type = 'radio'; r.name = sec + '-q' + q.n; r.value = String(i);
+          r.checked = val === v;
+          lab.appendChild(r);
+          lab.appendChild(el('span', null, q.type === 'tf' ? c : String.fromCharCode(65 + i) + '  ' + c));
+          if (S.done) {
+            r.disabled = true;
+            if (v === q.a) lab.classList.add('right');
+            else if (val === v) lab.classList.add('wrong');
+          } else {
+            if (r.checked) lab.classList.add('sel');
+            r.addEventListener('change', () => {
+              begin(); S.ans[q.n] = v;
+              grp.querySelectorAll('.opt').forEach((x) => x.classList.remove('sel'));
+              lab.classList.add('sel');
+              updateCounts();
+            });
+          }
+          grp.appendChild(lab);
+        });
+        row.appendChild(grp);
+      }
+      if (S.done) {
+        const fb = el('p', 'fb');
+        const b = el('b', null, ok ? 'Верно. ' : 'Правильный ответ: ' + answerText(q) + '. ');
+        fb.appendChild(b);
+        if (q.e) fb.appendChild(document.createTextNode(q.e));
+        row.appendChild(fb);
+      }
+      return row;
+    }
+
+    function listenBox(p, idx) {
+      const box = el('div', 'panel');
+      box.appendChild(el('h3', null, p.title + ' · ' + p.topic));
+      const a = el('div', 'audio');
+      const play = el('button', 'btn primary', S.playing ? 'Остановить' : 'Слушать');
+      play.type = 'button';
+      const state = el('span', 'state');
+      const once = el('label');
+      const cb = el('input'); cb.type = 'checkbox'; cb.checked = S.once; cb.id = 'once';
+      once.appendChild(cb); once.appendChild(document.createTextNode('Как на экзамене: только один раз'));
+      cb.addEventListener('change', () => { S.once = cb.checked; sync(); });
+      function sync() {
+        if (!tts.ok) { play.disabled = true; state.textContent = 'Озвучка недоступна в этом браузере. Откройте скрипт ниже и прочитайте его.'; return; }
+        const used = S.once && S.played[idx] && !S.playing;
+        play.disabled = !!used;
+        play.textContent = S.playing ? 'Остановить' : 'Слушать';
+        state.textContent = S.playing ? 'Идёт запись…' : used ? 'Запись уже прозвучала один раз.' : 'Нажмите «Слушать». Запись читает голос браузера на английском.';
+      }
+      play.addEventListener('click', () => {
+        if (S.playing) { stopSpeak(); S.playing = false; sync(); return; }
+        begin();
+        S.playing = true; S.played[idx] = true; sync();
+        speak(p.script, () => { S.playing = false; sync(); });
+      });
+      a.appendChild(play); a.appendChild(state);
+      box.appendChild(a);
+      if (!S.done) box.appendChild(el('div', 'fine')).appendChild(once);
+      sync();
+      if (S.done || !tts.ok) {
+        const d = el('details', 'tr');
+        d.appendChild(el('summary', null, 'Скрипт записи'));
+        p.script.forEach((ln) => {
+          const pp = el('p');
+          pp.appendChild(el('b', null, p.script.length && (ln[0] === 'B' ? 'Speaker 2: ' : (p.script.some((x) => x[0] === 'B') ? 'Speaker 1: ' : ''))));
+          pp.appendChild(document.createTextNode(ln[1]));
+          d.appendChild(pp);
+        });
+        box.appendChild(d);
+      }
+      return box;
+    }
+
+    function render() {
+      stopSpeak(); S.playing = false;
+      host.innerHTML = '';
+      const room = el('div', 'room');
+      const head = el('div', 'roomhead');
+      const tabs = el('div', 'tabs sub');
+      tabs.setAttribute('role', 'tablist');
+      tabs.style.margin = '0';
+      parts.forEach((p, i) => {
+        const t = el('button', 'tab');
+        t.type = 'button'; t.setAttribute('role', 'tab'); t.setAttribute('aria-selected', String(i === S.part));
+        t.appendChild(document.createTextNode(p.title + ' '));
+        const c = el('span', 'cnt'); c.setAttribute('data-cnt', String(i));
+        t.appendChild(c);
+        t.addEventListener('click', () => { S.part = i; render(); });
+        tabs.appendChild(t);
+      });
+      head.appendChild(tabs);
+      const tm = el('span', 'tmr', S.start ? mmss(Math.floor(((S.done ? S.end : Date.now()) - S.start) / 1000)) : '00:00');
+      tm.setAttribute('data-tmr', sec);
+      tm.title = 'Время с первого ответа';
+      head.appendChild(tm);
+      room.appendChild(head);
+
+      const p = parts[S.part];
+      const qbox = el('div', 'panel');
+      qbox.appendChild(el('p', 'instr', p.instr.indexOf('Questions') === 0 ? p.instr : 'Questions ' + p.qs[0].n + '–' + p.qs[p.qs.length - 1].n + '. ' + p.instr));
+      p.qs.forEach((q) => { if (q.h) qbox.appendChild(el('p', 'instr gh', q.h)); qbox.appendChild(renderQ(q)); });
+
+      if (sec === 'listening') {
+        room.appendChild(listenBox(p, S.part));
+        room.appendChild(qbox);
+      } else {
+        const split = el('div', 'split');
+        const ps = el('div', 'panel passage');
+        ps.appendChild(el('p', 'ptitle', p.heading));
+        p.paras.forEach((pa) => {
+          const pp = el('p');
+          pp.appendChild(el('span', 'pl', pa[0]));
+          pp.appendChild(document.createTextNode(pa[1]));
+          ps.appendChild(pp);
+        });
+        split.appendChild(ps); split.appendChild(qbox);
+        room.appendChild(split);
+      }
+
+      const pager = el('div', 'pager');
+      const prev = el('button', 'btn', 'Назад'); prev.type = 'button'; prev.disabled = S.part === 0;
+      prev.addEventListener('click', () => { S.part--; render(); window.scrollTo({ top: $('#tests').offsetTop, behavior: 'smooth' }); });
+      const next = el('button', 'btn', 'Дальше'); next.type = 'button'; next.disabled = S.part === parts.length - 1;
+      next.addEventListener('click', () => { S.part++; render(); window.scrollTo({ top: $('#tests').offsetTop, behavior: 'smooth' }); });
+      const left = el('div', 'btns'); left.style.margin = '0'; left.appendChild(prev); left.appendChild(next);
+      pager.appendChild(left);
+      if (!S.done) {
+        const fin = el('button', 'btn primary', 'Проверить все ответы');
+        fin.type = 'button';
+        fin.addEventListener('click', finish);
+        pager.appendChild(fin);
+      }
+      room.appendChild(pager);
+
+      if (S.done) room.appendChild(resultPanel());
+      host.appendChild(room);
+      updateCounts();
+    }
+
+    function finish() {
+      stopSpeak(); S.playing = false;
+      let raw = 0;
+      parts.forEach((p) => p.qs.forEach((q) => { if (isRight(q, S.ans[q.n])) raw++; }));
+      S.raw = raw; S.done = true; S.end = Date.now();
+      S.scaled = raw;
+      S.band = bandFrom(sec === 'listening' ? LIS : AC, S.scaled);
+      addAttempt({ sec: sec, raw: raw, total: total, band: S.band, secs: S.start ? Math.floor((S.end - S.start) / 1000) : 0 });
+      render();
+      const r = host.querySelector('.result');
+      if (r) r.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    function descriptor(b) {
+      if (b >= 9) return 'Expert user';
+      if (b >= 8) return 'Very good user';
+      if (b >= 7) return 'Good user';
+      if (b >= 6) return 'Competent user';
+      if (b >= 5) return 'Modest user';
+      return 'Limited user';
+    }
+    function resultPanel() {
+      const table = sec === 'listening' ? LIS : AC;
+      const box = el('div', 'panel result');
+      box.setAttribute('aria-live', 'polite');
+      box.appendChild(el('h3', null, 'Результат: ' + SECNAME[sec]));
+      const line = el('div', 'overall');
+      line.appendChild(el('span', 'big hl', fmt(S.band)));
+      const cap = el('span', 'cap');
+      cap.appendChild(el('b', null, S.raw + ' из ' + total + ' верно'));
+      cap.appendChild(document.createTextNode(' · ' + descriptor(S.band) + (sec === 'reading' ? ' · Academic' : '')));
+      line.appendChild(cap);
+      box.appendChild(line);
+
+      const meter = el('div', 'meter');
+      const fill = el('div', 'mfill'); fill.style.width = ((S.band - 4) / 5 * 100) + '%';
+      const tg = el('div', 'mtarget'); tg.style.left = ((target - 4) / 5 * 100) + '%'; tg.title = 'Цель ' + fmt(target);
+      meter.appendChild(fill); meter.appendChild(tg);
+      box.appendChild(meter);
+      const need = rawFor(table, target);
+      box.appendChild(el('p', 'fine', S.band >= target
+        ? 'Цель ' + fmt(target) + ' достигнута: нужно было ' + need + ' из 40.'
+        : 'Для цели ' + fmt(target) + ' нужно ' + need + ' из 40. Не хватило ' + (need - S.raw) + '.'));
+
+      const grid = el('div', 'result2');
+      const left = el('div');
+      left.appendChild(el('h3', null, 'По частям'));
+      parts.forEach((p) => {
+        const r = p.qs.filter((q) => isRight(q, S.ans[q.n])).length;
+        const row = el('div', 'bar2');
+        row.appendChild(el('span', null, p.title));
+        const tr = el('div', 'tr'), f = el('div', 'fl'); f.style.width = (r / p.qs.length * 100) + '%'; tr.appendChild(f);
+        row.appendChild(tr);
+        row.appendChild(el('b', null, r + '/' + p.qs.length));
+        left.appendChild(row);
+      });
+      const TN = { tf: 'True / False / Not Given', mcq: 'Выбор ответа', gap: 'Заполнение пропусков' };
+      const byT = {};
+      parts.forEach((p) => p.qs.forEach((q) => { const o = byT[q.type] || (byT[q.type] = [0, 0]); o[1]++; if (isRight(q, S.ans[q.n])) o[0]++; }));
+      left.appendChild(el('h3', null, 'По типам заданий')).style.marginTop = '1rem';
+      Object.keys(byT).forEach((k) => {
+        const row = el('div', 'bar2');
+        row.appendChild(el('span', null, TN[k]));
+        const tr = el('div', 'tr'), f = el('div', 'fl'); f.style.width = (byT[k][0] / byT[k][1] * 100) + '%'; tr.appendChild(f);
+        row.appendChild(tr);
+        row.appendChild(el('b', null, byT[k][0] + '/' + byT[k][1]));
+        left.appendChild(row);
+      });
+      grid.appendChild(left);
+
+      const right = el('div');
+      right.appendChild(el('h3', null, 'Лист ответов'));
+      const sheet = el('div', 'sheet');
+      parts.forEach((p, pi) => p.qs.forEach((q) => {
+        const v = S.ans[q.n];
+        const ok = isRight(q, v);
+        const c = el('button', 'cell ' + (ok ? 'right' : (v == null || v === '') ? 'blank' : 'wrong'), String(q.n));
+        c.type = 'button';
+        c.title = 'Вопрос ' + q.n + ': ' + (ok ? 'верно' : (v == null || v === '') ? 'без ответа' : 'неверно') + '. Нажмите, чтобы открыть.';
+        c.addEventListener('click', () => { S.part = pi; render(); window.scrollTo({ top: $('#tests').offsetTop, behavior: 'smooth' }); });
+        sheet.appendChild(c);
+      }));
+      right.appendChild(sheet);
+      right.appendChild(el('p', 'fine', 'Зелёные верно, красные неверно, серые без ответа. Нажмите на номер, чтобы перейти к вопросу.'));
+      grid.appendChild(right);
+      box.appendChild(grid);
+
+      const b = el('div', 'btns');
+      const again = el('button', 'btn primary', 'Пройти заново');
+      again.type = 'button';
+      again.addEventListener('click', () => { delete ST[sec]; showRoom(); });
+      b.appendChild(again);
+      box.appendChild(b);
+      box.appendChild(el('p', 'fine', 'Пересчёт по таблице для ' + (sec === 'listening' ? 'Listening' : 'Academic Reading') + '. У настоящих вариантов таблицы немного отличаются, поэтому оценка приблизительная.'));
+      return box;
+    }
+
+    render();
+  }
+
+  /* ================================================================
+     WRITING
+     ================================================================ */
+  const WTASKS = [
+    {
+      id: 'w1', label: 'Task 1', min: 150, mins: 20,
+      prompt: 'The chart below shows the percentage of households with internet access in three countries in 2005, 2012 and 2020. Summarise the information by selecting and reporting the main features, and make comparisons where relevant.',
+      note: 'Write at least 150 words. На это задание отведите около 20 минут.',
+      hints: ['Первое предложение: перескажите, что показывает график, своими словами.', 'Отдельный абзац Overview: общая тенденция и самое заметное различие. Без своего мнения.', 'Дальше два абзаца с данными: сравнивайте цифры, а не перечисляйте все подряд.', 'Полезные слова: rose sharply, doubled, remained the highest, by contrast, overtook.']
+    },
+    {
+      id: 'w2', label: 'Task 2', min: 250, mins: 40,
+      prompt: 'Some people believe that university education should be free for everyone. Others think students should pay for their studies. Discuss both views and give your own opinion.',
+      note: 'Write at least 250 words. На это задание отведите около 40 минут. Task 2 весит больше, чем Task 1.',
+      hints: ['Введение: перефразируйте тему и в одном предложении скажите свою позицию.', 'Абзац 1: аргументы за бесплатное образование, один пример.', 'Абзац 2: аргументы за платное образование, один пример.', 'Вывод: повторите позицию другими словами, без новых аргументов.', 'Ответьте на оба вопроса задания: обе точки зрения и своё мнение.']
+    }
+  ];
+  const WCRIT = {
+    'Task 1': [['Task Achievement', 'есть ли overview, точны ли данные'], ['Coherence and Cohesion', 'абзацы и связки'], ['Lexical Resource', 'разнообразие слов, точность'], ['Grammatical Range and Accuracy', 'разные конструкции, мало ошибок']],
+    'Task 2': [['Task Response', 'отвечает ли на все части вопроса'], ['Coherence and Cohesion', 'логика и абзацы'], ['Lexical Resource', 'разнообразие слов, точность'], ['Grammatical Range and Accuracy', 'разные конструкции, мало ошибок']]
+  };
+
+  function chartSVG() {
+    const years = ['2005', '2012', '2020'];
+    const series = [['Country A', [25, 55, 90], 'var(--c1)'], ['Country B', [15, 40, 78], 'var(--c2)'], ['Country C', [40, 70, 95], 'var(--c3)']];
+    const W = 520, H = 270, L = 40, R = 10, T = 18, B = 32;
+    const iw = W - L - R, ih = H - T - B;
+    const y = (v) => T + ih - v / 100 * ih;
+    const NS = 'http://www.w3.org/2000/svg';
+    const mk = (n, a) => { const e = document.createElementNS(NS, n); Object.keys(a).forEach((k) => e.setAttribute(k, a[k])); return e; };
+    const svg = mk('svg', { viewBox: '0 0 ' + W + ' ' + H, role: 'img', 'aria-label': 'Столбчатая диаграмма: доля домохозяйств с интернетом, Country A: 25, 55 и 90 процентов; Country B: 15, 40 и 78; Country C: 40, 70 и 95 в 2005, 2012 и 2020 годах' });
+    [0, 25, 50, 75, 100].forEach((v) => {
+      svg.appendChild(mk('line', { x1: L, x2: W - R, y1: y(v), y2: y(v), class: 'ax' }));
+      const t = mk('text', { x: L - 6, y: y(v) + 4, 'text-anchor': 'end' }); t.textContent = v + '%'; svg.appendChild(t);
+    });
+    const gw = iw / years.length, bw = gw * 0.24;
+    years.forEach((yr, gi) => {
+      const gx = L + gi * gw + gw / 2;
+      series.forEach((s, si) => {
+        const v = s[1][gi];
+        const x = gx + (si - 1) * (bw + 4) - bw / 2;
+        svg.appendChild(mk('rect', { x: x, y: y(v), width: bw, height: y(0) - y(v), fill: s[2], rx: 2 }));
+        const t = mk('text', { x: x + bw / 2, y: y(v) - 4, 'text-anchor': 'middle', class: 'val' }); t.textContent = v; svg.appendChild(t);
+      });
+      const t = mk('text', { x: gx, y: H - 10, 'text-anchor': 'middle' }); t.textContent = yr; svg.appendChild(t);
+    });
+    const box = el('div', 'chartbox');
+    box.appendChild(svg);
+    const lg = el('div', 'legend');
+    series.forEach((s) => { const sp = el('span'); const i = el('i'); i.style.background = s[2]; sp.appendChild(i); sp.appendChild(document.createTextNode(s[0])); lg.appendChild(sp); });
+    box.appendChild(lg);
+    return box;
+  }
+
+  const WS = { task: 0, timer: null, left: 0, running: false, saved: {} };
+  function bandSelect(id, val) {
+    const s = el('select'); s.id = id;
+    for (let b = 4; b <= 9; b += 0.5) { const o = el('option', null, fmt(b)); o.value = String(b); if (b === val) o.selected = true; s.appendChild(o); }
+    return s;
+  }
+  function buildWriting(host) {
+    const t = WTASKS[WS.task];
+    host.innerHTML = '';
+    const room = el('div', 'room');
+    const tabs = el('div', 'tabs sub'); tabs.setAttribute('role', 'tablist'); tabs.style.margin = '0';
+    WTASKS.forEach((x, i) => {
+      const b = el('button', 'tab', x.label); b.type = 'button'; b.setAttribute('role', 'tab'); b.setAttribute('aria-selected', String(i === WS.task));
+      b.addEventListener('click', () => { stopTimer(); WS.task = i; WS.left = 0; buildWriting(host); });
+      tabs.appendChild(b);
+    });
+    room.appendChild(tabs);
+
+    const pr = el('div', 'panel');
+    pr.appendChild(el('h3', null, 'WRITING ' + t.label.toUpperCase()));
+    pr.appendChild(el('p', null, t.prompt));
+    if (t.id === 'w1') pr.appendChild(chartSVG());
+    pr.appendChild(el('p', 'fine', t.note));
+    const hd = el('details', 'tr');
+    hd.appendChild(el('summary', null, 'Подсказки по структуре'));
+    t.hints.forEach((h) => hd.appendChild(el('p', null, h)));
+    pr.appendChild(hd);
+    room.appendChild(pr);
+
+    const ed = el('div', 'panel');
+    const top = el('div', 'roomhead');
+    const tm = el('span', 'tmr', mmss(WS.left || t.mins * 60));
+    tm.id = 'wtmr';
+    const tb = el('div', 'btns'); tb.style.margin = '0';
+    const st = el('button', 'btn', WS.running ? 'Пауза' : 'Запустить таймер'); st.type = 'button';
+    const rs = el('button', 'btn quiet', 'Сбросить таймер'); rs.type = 'button';
+    st.addEventListener('click', () => { WS.running ? stopTimer() : startTimer(t); st.textContent = WS.running ? 'Пауза' : 'Запустить таймер'; });
+    rs.addEventListener('click', () => { stopTimer(); WS.left = 0; tm.textContent = mmss(t.mins * 60); st.textContent = 'Запустить таймер'; });
+    tb.appendChild(st); tb.appendChild(rs);
+    top.appendChild(tm); top.appendChild(tb);
+    ed.appendChild(top);
+    const ta = el('textarea'); ta.id = t.id + '-text'; ta.placeholder = 'Пишите ответ здесь на английском…'; ta.style.marginTop = '.8rem';
+    ta.setAttribute('aria-label', 'Ваш ответ ' + t.label);
+    ta.spellcheck = false;
+    ta.value = store.get('ielts-draft-' + t.id, '') || '';
+    const wc = el('div', 'wc');
+    const wcl = el('span'); const wcr = el('span');
+    wc.appendChild(wcl); wc.appendChild(wcr);
+    const count = () => {
+      const n = (ta.value.trim().match(/\S+/g) || []).length;
+      wcl.textContent = 'Слов: ' + n + ' из ' + t.min + ' минимум';
+      wcl.className = n >= t.min ? 'ok' : 'low';
+      wcr.textContent = n >= t.min ? 'Минимум выполнен' : 'Не хватает ' + (t.min - n);
+      return n;
+    };
+    ta.addEventListener('input', () => { store.set('ielts-draft-' + t.id, ta.value); count(); });
+    ed.appendChild(ta); ed.appendChild(wc);
+    count();
+    room.appendChild(ed);
+
+    const ev = el('div', 'panel');
+    ev.appendChild(el('h3', null, 'Оцените себя по критериям'));
+    ev.appendChild(el('p', 'fine', 'Автоматической проверки эссе здесь нет. Оцените текст по четырём критериям честно, как экзаменатор, или попросите друга или преподавателя. Итог сохранится в прогрессе.'));
+    const rate = el('div', 'rate');
+    WCRIT[t.label].forEach((c, i) => {
+      const f = el('div', 'field');
+      const lb = el('label'); lb.setAttribute('for', t.id + '-c' + i);
+      lb.appendChild(document.createTextNode(c[0] + ' '));
+      lb.appendChild(el('span', 'sub', c[1]));
+      f.appendChild(lb); f.appendChild(bandSelect(t.id + '-c' + i, 6));
+      rate.appendChild(f);
+    });
+    ev.appendChild(rate);
+    const sv = el('button', 'btn primary', 'Сохранить результат'); sv.type = 'button';
+    const msg = el('p', 'fine'); msg.setAttribute('aria-live', 'polite');
+    sv.addEventListener('click', () => {
+      let sum = 0;
+      WCRIT[t.label].forEach((c, i) => { sum += parseFloat($('#' + t.id + '-c' + i).value); });
+      const band = roundOverall(sum / 4);
+      const words = (ta.value.trim().match(/\S+/g) || []).length;
+      addAttempt({ sec: 'writing', label: t.label, band: band, words: words });
+      msg.textContent = 'Сохранено: ' + t.label + ', band ' + fmt(band) + '.';
+    });
+    const bb = el('div', 'btns'); bb.appendChild(sv);
+    ev.appendChild(bb); ev.appendChild(msg);
+    room.appendChild(ev);
+    host.appendChild(room);
+  }
+  function startTimer(t) {
+    if (WS.running) return;
+    if (!WS.left) WS.left = t.mins * 60;
+    WS.running = true;
+    WS.timer = setInterval(() => {
+      WS.left = Math.max(0, WS.left - 1);
+      const n = $('#wtmr'); if (n) n.textContent = mmss(WS.left);
+      if (WS.left === 0) stopTimer();
+    }, 1000);
+  }
+  function stopTimer() { WS.running = false; if (WS.timer) { clearInterval(WS.timer); WS.timer = null; } }
+
+  /* ================================================================
+     SPEAKING
+     ================================================================ */
+  const SPK = {
+    p1: { title: 'Part 1 · Интервью', topic: 'Hometown and studies', qs: ['Where are you from?', 'What do you like most about your hometown?', 'Has your hometown changed much since you were a child?', 'Are you a student, or do you work?', 'Why did you choose that subject or job?', 'What do you usually do in your free time?'], tip: '4–5 минут. Отвечайте на 2–3 предложения: ответ, причина, пример.' },
+    p2: { title: 'Part 2 · Монолог', cue: 'Describe a book you enjoyed reading.', bullets: ['what the book was', 'when and why you read it', 'what it was about', 'and explain why you enjoyed it.'], tip: 'Минута на подготовку, затем до двух минут речи. Запишите 4–5 ключевых слов.' },
+    p3: { title: 'Part 3 · Обсуждение', topic: 'Reading and books', qs: ['Do you think people read less nowadays than in the past? Why?', 'How can parents encourage children to read?', 'Do you think paper books will disappear in the future?', 'Some people say reading fiction is a waste of time. What is your opinion?', 'What are the advantages of libraries in the digital age?'], tip: '4–5 минут. Здесь нужны мнения, причины, сравнение прошлого и будущего.' }
+  };
+  const SS = { part: 'p1', i: 0, phase: 'idle', left: 0, timer: null };
+  function stopSpk() { if (SS.timer) { clearInterval(SS.timer); SS.timer = null; } }
+  function buildSpeaking(host) {
+    stopSpk(); stopSpeak();
+    host.innerHTML = '';
+    const room = el('div', 'room');
+    const tabs = el('div', 'tabs sub'); tabs.setAttribute('role', 'tablist'); tabs.style.margin = '0';
+    ['p1', 'p2', 'p3'].forEach((k) => {
+      const b = el('button', 'tab', SPK[k].title.split(' · ')[0]); b.type = 'button'; b.setAttribute('role', 'tab'); b.setAttribute('aria-selected', String(k === SS.part));
+      b.addEventListener('click', () => { SS.part = k; SS.i = 0; SS.phase = 'idle'; buildSpeaking(host); });
+      tabs.appendChild(b);
+    });
+    room.appendChild(tabs);
+    const d = SPK[SS.part];
+    const card = el('div', 'panel');
+    card.appendChild(el('h3', null, d.title));
+    if (SS.part === 'p2') {
+      const cue = el('div', 'cue');
+      cue.appendChild(el('p', null, d.cue));
+      cue.appendChild(el('span', null, 'You should say:'));
+      const ul = el('ul'); d.bullets.forEach((x) => ul.appendChild(el('li', null, x))); cue.appendChild(ul);
+      card.appendChild(cue);
+      const ph = el('p', 'phase', SS.phase === 'idle' ? 'Готовы начать?' : SS.phase === 'prep' ? 'Подготовка ' + mmss(SS.left) : SS.phase === 'talk' ? 'Говорите ' + mmss(SS.left) : 'Время вышло');
+      ph.id = 'phase'; ph.style.margin = '1rem 0 0';
+      card.appendChild(ph);
+      const b = el('div', 'btns');
+      const go = el('button', 'btn primary', SS.phase === 'idle' || SS.phase === 'done' ? 'Начать' : 'Остановить'); go.type = 'button';
+      go.addEventListener('click', () => {
+        if (SS.phase === 'prep' || SS.phase === 'talk') { stopSpk(); SS.phase = 'done'; buildSpeaking(host); return; }
+        SS.phase = 'prep'; SS.left = 60;
+        stopSpk();
+        SS.timer = setInterval(() => {
+          SS.left--;
+          if (SS.left <= 0) {
+            if (SS.phase === 'prep') { SS.phase = 'talk'; SS.left = 120; } else { stopSpk(); SS.phase = 'done'; buildSpeaking(host); return; }
+          }
+          const n = $('#phase'); if (n) n.textContent = (SS.phase === 'prep' ? 'Подготовка ' : 'Говорите ') + mmss(SS.left);
+        }, 1000);
+        buildSpeaking(host);
+      });
+      b.appendChild(go); card.appendChild(b);
+    } else {
+      card.appendChild(el('p', 'fine', d.topic));
+      card.appendChild(el('p', 'qn', (SS.i + 1) + ' / ' + d.qs.length)).style.display = 'inline-grid';
+      card.appendChild(el('p', 'bigq', d.qs[SS.i]));
+      const b = el('div', 'btns');
+      const pv = el('button', 'btn', 'Назад'); pv.type = 'button'; pv.disabled = SS.i === 0;
+      pv.addEventListener('click', () => { SS.i--; stopSpeak(); buildSpeaking(host); });
+      const nx = el('button', 'btn primary', 'Следующий вопрос'); nx.type = 'button'; nx.disabled = SS.i === d.qs.length - 1;
+      nx.addEventListener('click', () => { SS.i++; stopSpeak(); buildSpeaking(host); });
+      const sy = el('button', 'btn quiet', 'Прочитать вопрос вслух'); sy.type = 'button'; sy.disabled = !tts.ok;
+      sy.addEventListener('click', () => speak([['A', d.qs[SS.i]]]));
+      b.appendChild(pv); b.appendChild(nx); b.appendChild(sy); card.appendChild(b);
+    }
+    card.appendChild(el('p', 'fine', d.tip + ' Микрофон на сайте не работает, поэтому записывайте себя на диктофон телефона и слушайте.'));
+    room.appendChild(card);
+
+    const ev = el('div', 'panel');
+    ev.appendChild(el('h3', null, 'Оцените себя по критериям'));
+    const rate = el('div', 'rate');
+    [['Fluency and Coherence', 'плавность, паузы'], ['Lexical Resource', 'слова и идиомы'], ['Grammatical Range and Accuracy', 'конструкции и ошибки'], ['Pronunciation', 'произношение, интонация']].forEach((c, i) => {
+      const f = el('div', 'field');
+      const lb = el('label'); lb.setAttribute('for', 'sp-c' + i);
+      lb.appendChild(document.createTextNode(c[0] + ' ')); lb.appendChild(el('span', 'sub', c[1]));
+      f.appendChild(lb); f.appendChild(bandSelect('sp-c' + i, 6)); rate.appendChild(f);
+    });
+    ev.appendChild(rate);
+    const sv = el('button', 'btn primary', 'Сохранить результат'); sv.type = 'button';
+    const msg = el('p', 'fine'); msg.setAttribute('aria-live', 'polite');
+    sv.addEventListener('click', () => {
+      let sum = 0;
+      for (let i = 0; i < 4; i++) sum += parseFloat($('#sp-c' + i).value);
+      const band = roundOverall(sum / 4);
+      addAttempt({ sec: 'speaking', label: d.title.split(' · ')[0], band: band });
+      msg.textContent = 'Сохранено: ' + d.title.split(' · ')[0] + ', band ' + fmt(band) + '.';
+    });
+    const bb = el('div', 'btns'); bb.appendChild(sv);
+    ev.appendChild(bb); ev.appendChild(msg);
+    room.appendChild(ev);
+    host.appendChild(room);
+  }
+
+  /* ---------- section tabs ---------- */
+  let curSec = 'listening';
+  function showRoom() {
+    const host = $('#room');
+    stopSpeak(); stopTimer(); stopSpk();
+    host.innerHTML = '';
+    if (curSec === 'listening') buildEngine('listening', LISTENING, host);
+    else if (curSec === 'reading') buildEngine('reading', READING, host);
+    else if (curSec === 'writing') buildWriting(host);
+    else buildSpeaking(host);
+  }
+  const ICONS = {
+    listening: 'M4 15v-3a8 8 0 0 1 16 0v3M4 15h3v5H5a1 1 0 0 1-1-1zM20 15h-3v5h2a1 1 0 0 0 1-1z',
+    reading: 'M3 5h7a3 3 0 0 1 2 1 3 3 0 0 1 2-1h7v14h-7a3 3 0 0 0-2 1 3 3 0 0 0-2-1H3zM12 6v14',
+    writing: 'M4 20l4-1 11-11-3-3L5 16zM14 7l3 3',
+    speaking: 'M12 3a3 3 0 0 1 3 3v6a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3zM6 11a6 6 0 0 0 12 0M12 17v4'
+  };
+  function icon(k) {
+    const NSI = 'http://www.w3.org/2000/svg';
+    const sv = document.createElementNS(NSI, 'svg');
+    sv.setAttribute('viewBox', '0 0 24 24'); sv.setAttribute('fill', 'none'); sv.setAttribute('stroke', 'currentColor');
+    sv.setAttribute('stroke-width', '2'); sv.setAttribute('stroke-linecap', 'round'); sv.setAttribute('stroke-linejoin', 'round');
+    sv.setAttribute('aria-hidden', 'true');
+    const p = document.createElementNS(NSI, 'path'); p.setAttribute('d', ICONS[k]); sv.appendChild(p);
+    return sv;
+  }
+  function renderSecTabs() {
+    const box = $('#secTabs');
+    box.innerHTML = '';
+    Object.keys(SECNAME).forEach((k) => {
+      const b = el('button', 'tab');
+      b.appendChild(icon(k)); b.appendChild(document.createTextNode(SECNAME[k]));
+      b.type = 'button'; b.setAttribute('role', 'tab'); b.setAttribute('aria-selected', String(k === curSec));
+      b.addEventListener('click', () => { curSec = k; renderSecTabs(); showRoom(); });
+      box.appendChild(b);
+    });
+  }
+
+  /* ================================================================
+     CALCULATOR
+     ================================================================ */
+  function fillBands(sel, val) {
+    for (let b = 4; b <= 9; b += 0.5) {
+      const o = el('option', null, fmt(b)); o.value = String(b);
+      if (b === val) o.selected = true;
+      sel.appendChild(o);
+    }
+  }
+  fillBands($('#wri'), 6.5);
+  fillBands($('#spe'), 6.5);
+  function readRaw(id) {
+    const v = parseInt($(id).value, 10);
+    return isNaN(v) ? null : Math.max(0, Math.min(40, v));
+  }
+  function calc() {
+    const l = readRaw('#lis'), r = readRaw('#rea');
+    const rows = $('#rows'), verdict = $('#verdict');
+    if (l === null || r === null) {
+      $('#ovr').textContent = '–'; $('#ovr').className = 'big';
+      rows.innerHTML = ''; verdict.className = 'verdict';
+      verdict.textContent = 'Введите число правильных ответов от 0 до 40.';
+      return;
+    }
+    const rt = $('#mod').value === 'gt' ? GT : AC;
+    const bl = bandFrom(LIS, l), br = bandFrom(rt, r);
+    const bw = parseFloat($('#wri').value), bs = parseFloat($('#spe').value);
+    const all = roundOverall((bl + br + bw + bs) / 4);
+    $('#ovr').textContent = fmt(all);
+    $('#ovr').className = 'big hl';
+    rows.innerHTML = '';
+    [['Listening', bl], ['Reading', br], ['Writing', bw], ['Speaking', bs]].forEach((x) => {
+      const li = el('li');
+      li.appendChild(el('span', null, x[0]));
+      const tr = el('div', 'tr'), fl = el('div', 'fl');
+      fl.style.width = (x[1] / 9 * 100) + '%';
+      tr.appendChild(fl); li.appendChild(tr);
+      li.appendChild(el('b', null, fmt(x[1])));
+      rows.appendChild(li);
+    });
+    if (all >= target) {
+      verdict.className = 'verdict ok';
+      verdict.textContent = 'Цель ' + fmt(target) + ' достигнута.';
+    } else {
+      const names = ['Listening', 'Reading', 'Writing', 'Speaking'], vals = [bl, br, bw, bs];
+      let wi = 0;
+      for (let i = 1; i < 4; i++) if (vals[i] < vals[wi]) wi = i;
+      verdict.className = 'verdict gap';
+      verdict.textContent = 'До цели ' + fmt(target) + ' не хватает ' + fmt(target - all) + '. Слабее всего сейчас ' + names[wi] + '.';
+    }
+  }
+  ['#lis', '#rea'].forEach((s) => $(s).addEventListener('input', calc));
+  ['#mod', '#wri', '#spe'].forEach((s) => $(s).addEventListener('change', calc));
+  $('#fromProg').addEventListener('click', () => {
+    const got = [];
+    const lis = bySec('listening').pop(), rea = bySec('reading').pop();
+    const w = latestBand('writing'), s = latestBand('speaking');
+    if (lis) { $('#lis').value = Math.round(lis.raw / lis.total * 40); got.push('Listening'); }
+    if (rea) { $('#rea').value = Math.round(rea.raw / rea.total * 40); $('#mod').value = 'ac'; got.push('Reading'); }
+    if (w != null) { $('#wri').value = String(w); got.push('Writing'); }
+    if (s != null) { $('#spe').value = String(s); got.push('Speaking'); }
+    $('#fromMsg').textContent = got.length ? 'Подставлено: ' + got.join(', ') + '. Остальные поля остались как были.' : 'Пока нет сохранённых результатов. Пройдите хотя бы один тест.';
+    calc();
+  });
+
+  /* ================================================================
+     FLASHCARDS
+     ================================================================ */
+  const WORDS = [
+    ['mitigate', 'глагол', 'смягчать, ослаблять', 'Governments should mitigate the effects of climate change.'],
+    ['substantial', 'прилагательное', 'значительный', 'There was a substantial rise in prices.'],
+    ['fluctuate', 'глагол', 'колебаться', 'Prices fluctuated between 2015 and 2020.'],
+    ['sustainable', 'прилагательное', 'устойчивый', 'Sustainable energy reduces long-term costs.'],
+    ['hypothesis', 'существительное', 'гипотеза', 'The study tested a simple hypothesis.'],
+    ['consequently', 'наречие', 'следовательно', 'Fewer people cycled; consequently, traffic grew.'],
+    ['deteriorate', 'глагол', 'ухудшаться', 'Air quality deteriorated after 2010.'],
+    ['inevitable', 'прилагательное', 'неизбежный', 'Some job losses are inevitable.'],
+    ['contemporary', 'прилагательное', 'современный', 'Contemporary art attracts young visitors.'],
+    ['perspective', 'существительное', 'точка зрения', 'Each side offers a different perspective.'],
+    ['diminish', 'глагол', 'уменьшаться', 'Interest in the course diminished.'],
+    ['advocate', 'глагол', 'выступать за', 'Many experts advocate longer school days.'],
+    ['prevalent', 'прилагательное', 'распространённый', 'Obesity is increasingly prevalent.'],
+    ['coherent', 'прилагательное', 'связный, логичный', 'A good essay has a coherent structure.'],
+    ['allocate', 'глагол', 'распределять', 'The city allocated funds to public transport.'],
+    ['controversial', 'прилагательное', 'спорный', 'The policy remains controversial.'],
+    ['undermine', 'глагол', 'подрывать', 'Noise can undermine concentration.'],
+    ['adequate', 'прилагательное', 'достаточный', 'Many schools lack adequate resources.'],
+    ['enhance', 'глагол', 'улучшать, усиливать', 'Technology can enhance learning.'],
+    ['obstacle', 'существительное', 'препятствие', 'Cost is the main obstacle to travel.'],
+    ['outweigh', 'глагол', 'перевешивать', 'The benefits outweigh the drawbacks.'],
+    ['trend', 'существительное', 'тенденция', 'The trend has continued for a decade.'],
+    ['acknowledge', 'глагол', 'признавать', 'It is important to acknowledge the risks.'],
+    ['peak', 'глагол', 'достигать пика', 'Sales peaked in July.'],
+    ['ambiguous', 'прилагательное', 'неоднозначный', 'The results were ambiguous.'],
+    ['comprehensive', 'прилагательное', 'всесторонний', 'A comprehensive review of the evidence was published.'],
+    ['implement', 'глагол', 'внедрять', 'The council plans to implement the policy next year.'],
+    ['demonstrate', 'глагол', 'демонстрировать', 'The data demonstrate a clear link.'],
+    ['consume', 'глагол', 'потреблять', 'Households consume more energy in winter.'],
+    ['crucial', 'прилагательное', 'решающий', 'Early intervention is crucial.'],
+    ['vulnerable', 'прилагательное', 'уязвимый', 'Young children are particularly vulnerable.'],
+    ['reluctant', 'прилагательное', 'неохотный', 'Many employees are reluctant to change.'],
+    ['investigate', 'глагол', 'исследовать', 'Researchers investigated the causes.'],
+    ['proportion', 'существительное', 'доля, пропорция', 'A large proportion of students work part-time.'],
+    ['approximately', 'наречие', 'приблизительно', 'Approximately 60% of respondents agreed.'],
+    ['restrict', 'глагол', 'ограничивать', 'Laws restrict the use of plastic bags.'],
+    ['tuition', 'существительное', 'плата за обучение', 'Tuition fees have doubled.'],
+    ['curriculum', 'существительное', 'учебная программа', 'The curriculum includes two foreign languages.'],
+    ['scarce', 'прилагательное', 'дефицитный', 'Fresh water is scarce in some regions.'],
+    ['compensate', 'глагол', 'компенсировать', 'Higher pay cannot compensate for long hours.']
+  ];
+  let known = {};
+  (store.get('ielts-known', []) || []).forEach((i) => { if (i >= 0 && i < WORDS.length) known[i] = true; });
+  const order = WORDS.map((_, i) => i);
+  let pos = 0, flipped = false, onlyNew = false;
+  const card = $('#card');
+  const deck = () => onlyNew ? order.filter((i) => !known[i]) : order;
+  const saveKnown = () => { store.set('ielts-known', Object.keys(known).map(Number)); renderProgress(); };
+  function renderCard() {
+    const d = deck();
+    const count = Object.keys(known).length;
+    $('#wprog').textContent = 'Выучено ' + count + ' из ' + WORDS.length;
+    $('#progFill').style.width = (count / WORDS.length * 100) + '%';
+    card.innerHTML = '';
+    if (!d.length) {
+      card.className = 'card';
+      card.appendChild(el('span', 'tag', 'готово'));
+      card.appendChild(el('span', 'main', 'Все слова выучены'));
+      card.appendChild(el('span', 'subc', 'Сбросьте слова, чтобы пройти колоду заново.'));
+      return;
+    }
+    if (pos >= d.length) pos = 0;
+    const w = WORDS[d[pos]];
+    if (!flipped) {
+      card.className = 'card';
+      card.appendChild(el('span', 'tag', w[1]));
+      card.appendChild(el('span', 'main', w[0]));
+      card.appendChild(el('span', 'subc', 'Нажмите, чтобы увидеть перевод'));
+    } else {
+      card.className = 'card back';
+      card.appendChild(el('span', 'tag', w[0] + ' · перевод'));
+      card.appendChild(el('span', 'main', w[2]));
+      card.appendChild(el('span', 'subc', w[3]));
+    }
+  }
+  function mark(isKnown) {
+    const d = deck();
+    if (!d.length) return;
+    if (pos >= d.length) pos = 0;
+    const idx = d[pos];
+    if (isKnown) known[idx] = true; else delete known[idx];
+    touchDay();
+    flipped = false;
+    if (!(onlyNew && isKnown)) pos += 1;
+    saveKnown();
+    renderCard();
+  }
+  card.addEventListener('click', () => { if (deck().length) { flipped = !flipped; renderCard(); } });
+  $('#know').addEventListener('click', () => mark(true));
+  $('#again').addEventListener('click', () => mark(false));
+  $('#say').addEventListener('click', () => {
+    const d = deck(); if (!d.length) return;
+    const w = WORDS[d[pos >= d.length ? 0 : pos]];
+    speak([['A', w[0]], ['A', w[3]]]);
+  });
+  $('#say').disabled = !tts.ok;
+  $('#shuffle').addEventListener('click', () => {
+    for (let i = order.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); const t = order[i]; order[i] = order[j]; order[j] = t; }
+    pos = 0; flipped = false; renderCard();
+  });
+  $('#only').addEventListener('click', function () {
+    onlyNew = !onlyNew; this.setAttribute('aria-pressed', String(onlyNew));
+    pos = 0; flipped = false; renderCard();
+  });
+  $('#reset').addEventListener('click', () => { known = {}; pos = 0; flipped = false; saveKnown(); renderCard(); });
+
+  /* ================================================================
+     PROGRESS
+     ================================================================ */
+  const NS = 'http://www.w3.org/2000/svg';
+  function spark(list) {
+    const W = 200, H = 38, P = 4;
+    const svg = document.createElementNS(NS, 'svg');
+    svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+    svg.setAttribute('preserveAspectRatio', 'none');
+    svg.setAttribute('aria-hidden', 'true');
+    const y = (b) => H - P - (Math.max(4, Math.min(9, b)) - 4) / 5 * (H - 2 * P);
+    const mk = (n, a) => { const e = document.createElementNS(NS, n); Object.keys(a).forEach((k) => e.setAttribute(k, a[k])); return e; };
+    svg.appendChild(mk('line', { x1: 0, x2: W, y1: y(target), y2: y(target), stroke: 'var(--muted)', 'stroke-width': 1, 'stroke-dasharray': '3 3', 'vector-effect': 'non-scaling-stroke', fill: 'none' }));
+    if (!list.length) return svg;
+    const pts = list.slice(-10);
+    const x = (i) => pts.length === 1 ? W / 2 : P + i * (W - 2 * P) / (pts.length - 1);
+    svg.appendChild(mk('polyline', { points: pts.map((a, i) => x(i) + ',' + y(a.band)).join(' '), fill: 'none', stroke: 'var(--accent)', 'stroke-width': 2, 'vector-effect': 'non-scaling-stroke', 'stroke-linejoin': 'round' }));
+    const last = pts[pts.length - 1];
+    svg.appendChild(mk('circle', { cx: x(pts.length - 1), cy: y(last.band), r: 3.5, fill: 'var(--hl)', stroke: 'var(--ink)', 'stroke-width': 1.5 }));
+    return svg;
+  }
+  const clearState = { confirm: false };
+  function renderProgress() {
+    const pl = $('#plist');
+    pl.innerHTML = '';
+    Object.keys(SECNAME).forEach((k) => {
+      const list = bySec(k);
+      const li = el('li');
+      const nm = el('span', 'nm', SECNAME[k]);
+      nm.appendChild(el('small', null, list.length ? list.length + ' попыт.' : 'нет попыток'));
+      li.appendChild(nm);
+      const cell = el('div'); cell.appendChild(spark(list)); li.appendChild(cell);
+      const v = latestBand(k);
+      li.appendChild(el('b', null, v == null ? '–' : fmt(v)));
+      pl.appendChild(li);
+    });
+    const bands = Object.keys(SECNAME).map(latestBand);
+    const have = bands.filter((b) => b != null);
+    const est = $('#estimate');
+    if (have.length === 4) {
+      const all = roundOverall(bands.reduce((a, b) => a + b, 0) / 4);
+      est.textContent = 'Оценка Overall по последним результатам: ' + fmt(all) + (all >= target ? '. Цель достигнута.' : '. До цели ' + fmt(target) + ' не хватает ' + fmt(target - all) + '.');
+    } else {
+      est.textContent = have.length ? 'Когда будут результаты по всем четырём частям, здесь появится оценка Overall.' : 'Пройдите тест, чтобы здесь появились результаты. Пунктир на графике показывает цель ' + fmt(target) + '.';
+    }
+
+    const stats = $('#stats');
+    stats.innerHTML = '';
+    const totalSecs = attempts.reduce((n, a) => n + (a.secs || 0), 0);
+    [['Тестов пройдено', String(attempts.length)], ['Слов выучено', Object.keys(known).length + ' из ' + WORDS.length], ['Дней подряд', String(streak())], ['Всего дней занятий', String(days.length)], ['Время на Listening и Reading', Math.round(totalSecs / 60) + ' мин']].forEach((r) => {
+      const d = el('div', 'stat'); d.appendChild(el('span', null, r[0])); d.appendChild(el('span', null, r[1])); stats.appendChild(d);
+    });
+
+    const h = $('#hist');
+    h.innerHTML = '';
+    const clr = $('#clearBox');
+    clr.innerHTML = '';
+    if (!attempts.length) {
+      h.appendChild(el('p', 'fine', 'Пока пусто. Пройдите любой тест выше, и попытка появится здесь.'));
+      return;
+    }
+    const tb = el('table');
+    const thd = el('thead'); const hr = el('tr');
+    ['Дата', 'Часть', 'Результат', 'Band'].forEach((x) => hr.appendChild(el('th', null, x)));
+    thd.appendChild(hr); tb.appendChild(thd);
+    const bd = el('tbody');
+    attempts.slice(-8).reverse().forEach((a) => {
+      const d = new Date(a.t);
+      const tr = el('tr');
+      tr.appendChild(el('td', null, pad(d.getDate()) + '.' + pad(d.getMonth() + 1) + '.' + d.getFullYear() + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes())));
+      tr.appendChild(el('td', null, SECNAME[a.sec] + (a.label ? ' · ' + a.label : '')));
+      tr.appendChild(el('td', null, a.raw != null ? a.raw + ' из ' + a.total + (a.secs ? ' · ' + mmss(a.secs) : '') : a.words != null ? a.words + ' слов' : 'самооценка'));
+      tr.appendChild(el('td', null, fmt(a.band)));
+      bd.appendChild(tr);
+    });
+    tb.appendChild(bd); h.appendChild(tb);
+    if (!clearState.confirm) {
+      const b = el('button', 'btn quiet', 'Очистить историю'); b.type = 'button';
+      b.addEventListener('click', () => { clearState.confirm = true; renderProgress(); });
+      clr.appendChild(b);
+    } else {
+      clr.appendChild(el('span', 'fine', 'Удалить все попытки и дни занятий? Слова останутся.'));
+      const y = el('button', 'btn danger', 'Да, удалить'); y.type = 'button';
+      y.addEventListener('click', () => { attempts = []; days = []; store.set('ielts-attempts', []); store.set('ielts-days', []); clearState.confirm = false; renderProgress(); });
+      const n = el('button', 'btn', 'Отмена'); n.type = 'button';
+      n.addEventListener('click', () => { clearState.confirm = false; renderProgress(); });
+      clr.appendChild(y); clr.appendChild(n);
+    }
+  }
+
+  renderTarget();
+  renderSecTabs();
+  showRoom();
+  calc();
+  renderCard();
+  renderProgress();
+})();
+</script>
+</body>
+</html>
